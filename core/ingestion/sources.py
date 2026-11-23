@@ -1,4 +1,4 @@
-"""
+﻿"""
 Registro declarativo de todas as fontes de dados do projeto.
 
 Para adicionar uma nova fonte:
@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 @dataclass(frozen=True)
 class FonteDados:
     nome: str        # identificador único; usado como chave em FONTES e como nome de pasta em bronze/
-    arquivo: str     # caminho relativo a data/raw/ (pode incluir subpasta, ex.: "sigcon/dcgce_convenio.xlsx")
+    arquivo: str     # caminho relativo a data/raw/ (pode incluir subpasta, ex.: "sigcon/sigcon_convenio.csv")
     formato: str     # "csv" ou "excel"
     descricao: str   # texto livre para documentação
     opcoes_leitura: dict = field(default_factory=dict)  # kwargs extras repassados a pd.read_csv / pd.read_excel
@@ -31,16 +31,17 @@ class FonteDados:
 # Registro central de fontes
 # Cada entrada aqui habilita: leitura, ingestão Bronze e comando de gerência.
 # ---------------------------------------------------------------------------
+# Opções de leitura comuns aos CSVs do SIGCON (export BusinessObjects).
+_CSV_SIGCON = {"sep": ";", "encoding": "utf-8-sig"}
+
 FONTES: dict[str, FonteDados] = {
 
     # -----------------------------------------------------------------------
     # SIGCON-MG — exportações Business Objects / PRODEMGE
     # Arquivos em: data/raw/sigcon/
-    # Todos usam header=1 (linha 0 é vazia; cabeçalho real está na linha 1)
-    # exceto sigcon_unidade_executora que usa header=0.
-    # engine=openpyxl é explícito (não apenas inferido da extensão .xlsx)
-    # porque estas 15 fontes também podem chegar via core/extract/gmail.py +
-    # core/ingestion/ponte_extracao.py, cujo anexo pousa sem extensão.
+    # Todos são CSV: sep=";", todos os campos entre aspas, UTF-8, nome do arquivo
+    # == chave da fonte.
+    # O cabeçalho é a 1ª linha do arquivo (header=0, default do pandas).
     #
     # Nomenclatura (Modelo de Extração das Bases Legadas v1.0): as chaves
     # abaixo substituem as antigas dcgce_*; caminho e opcoes_leitura ficam os
@@ -51,149 +52,149 @@ FONTES: dict[str, FonteDados] = {
 
     "sigcon_convenio": FonteDados(
         nome="sigcon_convenio",
-        arquivo="sigcon/dcgce_convenio.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_convenio.csv",
+        formato="csv",
         descricao="Convênios do SIGCON-MG — chave SIAFI+UO, valores e datas de vigência",
-        opcoes_leitura={"header": 1, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
     "sigcon_convenio_geral": FonteDados(
         nome="sigcon_convenio_geral",
-        arquivo="sigcon/dcgce_Geral.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_convenio_geral.csv",
+        formato="csv",
         descricao=(
             "Dados gerais do SIGCON-MG — traz data de publicação, assinatura e "
             "código do plano de trabalho. Fundido em Convenio no ETL."
         ),
-        opcoes_leitura={"header": 1, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
     "sigcon_plano_trabalho": FonteDados(
         nome="sigcon_plano_trabalho",
-        arquivo="sigcon/dcgce_plano.trabalho.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_plano_trabalho.csv",
+        formato="csv",
         descricao=(
             "Planos de trabalho — PK: plano_trabalho_codigo. Traz título, objeto, "
             "razão social e CNPJ do concedente, CNPJ do proponente."
         ),
-        opcoes_leitura={"header": 1, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
     "sigcon_cronograma_desembolso": FonteDados(
         nome="sigcon_cronograma_desembolso",
-        arquivo="sigcon/dcgce_Cronograma_desembolso.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_cronograma_desembolso.csv",
+        formato="csv",
         descricao=(
             "Cronograma de desembolsos — liga-se ao convênio via plano_trabalho_codigo. "
             "SIAFI+UO são carimbados no ETL via Geral+CodigoConvenio."
         ),
-        opcoes_leitura={"header": 1, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
     "sigcon_plano_aplicacao": FonteDados(
         nome="sigcon_plano_aplicacao",
-        arquivo="sigcon/dcgce_plano_aplicacao.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_plano_aplicacao.csv",
+        formato="csv",
         descricao="Planos de aplicação — liga-se ao convênio via codigo_plano_trabalho",
-        opcoes_leitura={"header": 1, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
     "sigcon_termo_aditivo": FonteDados(
         nome="sigcon_termo_aditivo",
-        arquivo="sigcon/dcgce_termo.aditivo.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_termo_aditivo.csv",
+        formato="csv",
         descricao=(
             "Termos aditivos — PK: termo_aditivo_codigo_sequencial. "
             "SIAFI+UO carimbados via ponte sigcon_chave_termo_aditivo."
         ),
-        opcoes_leitura={"header": 1, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
     "sigcon_prorrogacao_oficio": FonteDados(
         nome="sigcon_prorrogacao_oficio",
-        arquivo="sigcon/dcgce_prorrogacao_oficio.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_prorrogacao_oficio.csv",
+        formato="csv",
         descricao=(
             "Prorrogações de ofício — prorrogacao_oficio_codigo_convenio é o "
             "código sequencial do convênio (não é SIAFI)."
         ),
-        opcoes_leitura={"header": 1, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
     "sigcon_declaracao_contrapartida": FonteDados(
         nome="sigcon_declaracao_contrapartida",
-        arquivo="sigcon/dcgce_declaracao_contrapartida.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_declaracao_contrapartida.csv",
+        formato="csv",
         descricao=(
             "Declarações de contrapartida — PK: declaracao_contrapartida_codigo. "
             "SIAFI+UO carimbados via ponte sigcon_chave_declaracao."
         ),
-        opcoes_leitura={"header": 1, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
     "sigcon_unidade_executora": FonteDados(
         nome="sigcon_unidade_executora",
-        arquivo="sigcon/dcgce_unidades.executoras.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_unidade_executora.csv",
+        formato="csv",
         descricao=(
             "Unidades executoras — relação 1:N com o convênio (≈12 unidades por "
             "convênio em média), chave SIAFI+UO do convênio + unidade executora."
         ),
-        opcoes_leitura={"header": 0, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
     "sigcon_nt_emenda": FonteDados(
         nome="sigcon_nt_emenda",
-        arquivo="sigcon/dcgce_sigcon_nt_emenda.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_nt_emenda.csv",
+        formato="csv",
         descricao="Notas técnicas de emendas parlamentares — liga via plano_trabalho_codigo+UO",
-        opcoes_leitura={"header": 1, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
     "sigcon_concedente": FonteDados(
         nome="sigcon_concedente",
-        arquivo="sigcon/dcgce_esfera.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_concedente.csv",
+        formato="csv",
         descricao="Dimensão de esferas — chave: concedente_cnpj → concedente_esfera",
-        opcoes_leitura={"header": 1, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
     "sigcon_tabela_uo": FonteDados(
         nome="sigcon_tabela_uo",
         arquivo="sigcon/sigcon_tabela_uo.csv",
         formato="csv",
         descricao="Tabela de unidades orçamentárias — chave: uo_codigo → uo_nome",
-        opcoes_leitura={"sep": ",", "encoding": "UTF-8"},
-    ), # sep ',' (com todos os campos entre aspas): os campos de texto livre têm vírgulas e quebravam a leitura; exportado com aspas, a ',' dentro do texto fica protegida e não vira coluna extra.
+        opcoes_leitura=_CSV_SIGCON,
+    ),
 
     # ---- Pontes ETL (carimbo de chaves; usadas só no loader, não geram aba no painel) ----
 
     "sigcon_chave_plano_trabalho": FonteDados(
         nome="sigcon_chave_plano_trabalho",
-        arquivo="sigcon/dcgce_Codigo_plano_de_trabalho.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_chave_plano_trabalho.csv",
+        formato="csv",
         descricao=(
             "Ponte ETL: mapeia conveno_codigo_plano_trabalho → SIAFI+UO. "
             "Usada para derivar tipo de contrapartida por SIAFI_UO."
         ),
-        opcoes_leitura={"header": 1, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
     "sigcon_chave_termo_aditivo": FonteDados(
         nome="sigcon_chave_termo_aditivo",
-        arquivo="sigcon/dcgce_Codigo_ta.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_chave_termo_aditivo.csv",
+        formato="csv",
         descricao=(
             "Ponte ETL: mapeia termo_aditivo_codigo_sequencial → SIAFI+UO+plano_trabalho_codigo"
         ),
-        opcoes_leitura={"header": 1, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
     "sigcon_chave_declaracao": FonteDados(
         nome="sigcon_chave_declaracao",
-        arquivo="sigcon/dcgce_Codigo_dec_contrap.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_chave_declaracao.csv",
+        formato="csv",
         descricao=(
             "Ponte ETL: mapeia declaracao_contrapartida_codigo → SIAFI+UO"
         ),
-        opcoes_leitura={"header": 1, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
     "sigcon_chave_convenio": FonteDados(
         nome="sigcon_chave_convenio",
-        arquivo="sigcon/dcgce_Codigo_convenio.xlsx",
-        formato="excel",
+        arquivo="sigcon/sigcon_chave_convenio.csv",
+        formato="csv",
         descricao=(
             "Ponte ETL: mapeia convenio_codigo_sequencial → SIAFI+UO. "
             "Usada para enriquecer sigcon_convenio_geral (que não tem UO) e o cronograma."
         ),
-        opcoes_leitura={"header": 1, "engine": "openpyxl"},
+        opcoes_leitura=_CSV_SIGCON,
     ),
 
     # -----------------------------------------------------------------------

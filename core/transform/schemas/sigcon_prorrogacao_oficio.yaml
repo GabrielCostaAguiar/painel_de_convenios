@@ -1,4 +1,4 @@
-fonte: sigcon_prorrogacao_oficio
+﻿fonte: sigcon_prorrogacao_oficio
 descricao: >
   Prorrogações de ofício do SIGCON-MG. Grão: 1 linha por prorrogação
   (cd_prorrogacao_oficio).
@@ -24,3 +24,5 @@ renomear:
   prorrogacao_oficio_data_envio: dt_envio
   prorrogacao_oficio_data_parecer: dt_parecer
   prorrogacao_oficio_data_publicacao: dt_publicacao
+descartar:
+- prorrogacao_oficio_parecer  # coluna nova do export (sempre 'Favorável'); sem campo no model

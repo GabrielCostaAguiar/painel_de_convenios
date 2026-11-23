@@ -1,0 +1,46 @@
+<form method="get" action="{{ request.path }}">
+{% if aba_atual %}<input type="hidden" name="aba" value="{{ aba_atual }}">{% endif %}
+<div class="panel filters filters-vinho">
+  <div class="filters-top">
+    <div class="ttl">
+      <svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>
+      Filtros da consulta
+    </div>
+    <div class="filters-actions">
+      <a href="{{ request.path }}{% if aba_atual %}?aba={{ aba_atual }}{% endif %}" class="btn ghost-danger">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+        Limpar filtros
+      </a>
+      <button type="submit" class="btn primary">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        Aplicar
+      </button>
+    </div>
+  </div>
+
+  {% if filtro_nao_aplicavel %}
+    <div class="aviso-filtro" style="margin:0 0 12px;padding:10px 12px;border-radius:8px;
+         background:rgba(234,179,8,.12);color:var(--ink-2, #6b5b00);font-size:13px;">
+      Para que esta aba seja exibida com dados, é necessário que o instrumento esteja vinculado a uma emenda parlamentar.
+    </div>
+  {% endif %}
+
+  <div class="filter-grid">
+    {% include "_filtro_multi.html" with nome="cd_uo" rotulo="UO do instrumento" opcoes=uos selecionados=cd_uo_sel vazio="Todas" %}
+    <div class="field">
+      <label for="f-nr_instrumento">Número do Instrumento</label>
+      <input id="f-nr_instrumento" name="nr_instrumento" type="text" placeholder="Um ou mais, separados por ; ou ," value="{{ nr_instrumento_sel }}" autocomplete="off" list="lista-nr_instrumento">
+      <datalist id="lista-nr_instrumento">
+        {% for v in nr_instrumentos %}{% if v %}<option value="{{ v }}">{% endif %}{% endfor %}
+      </datalist>
+    </div>
+    <div class="field">
+      <label for="f-nr_grp">Número GRP</label>
+      <input id="f-nr_grp" name="nr_grp" type="text" placeholder="Um ou mais, separados por ; , ou espaço" value="{{ nr_grp_sel }}" autocomplete="off" list="lista-nr_grp">
+      <datalist id="lista-nr_grp">
+        {% for v in nr_grps %}{% if v %}<option value="{{ v }}">{% endif %}{% endfor %}
+      </datalist>
+    </div>
+  </div>
+</div>
+</form>

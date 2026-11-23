@@ -3,17 +3,15 @@
 {% block title %}SIGCON — {{ titulo }}{% endblock %}
 
 {% block content %}
-<div class="panel page-card">
 
+<div class="panel page-card">
   <div class="page-card-head">
     <div class="crumbs">Consultas <span>›</span> <b>SIGCON</b></div>
     <h1>{{ titulo }}</h1>
   </div>
+  <div>{% include "sigcon/_filtros.html" %}</div>
   <div class="subtabs"> {% include "sigcon/_subtabs.html" %} </div>
 </div>
-
-
-{% include "sigcon/_filtros.html" %}
 
 <div class="panel table-wrap">
   <div class="table-head">

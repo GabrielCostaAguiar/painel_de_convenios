@@ -281,7 +281,18 @@ input,select,textarea{font-family:inherit}
 .btn.primary:hover{background:var(--vinho-700)}
 .btn.primary svg{stroke:#fff}
 
-.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+/* card de filtros em vinho (igual ao menu lateral); botões com cores invertidas */
+.filters.filters-vinho{background:linear-gradient(110deg,#6d111d 0%,#8e1727 45%,#9d2432 100%);border-color:var(--vinho-700)}
+.filters-vinho .filters-top .ttl{color:#f3e9e8}
+.filters-vinho .filters-top .ttl svg{stroke:#f3e9e8}
+.filters-vinho .field label{color:#f3e9e8}
+.filters-vinho .btn.primary{background:#fff;border-color:#fff;color:var(--vinho-900)}
+.filters-vinho .btn.primary svg{stroke:var(--vinho-900)}
+.filters-vinho .btn.primary:hover{background:var(--vinho-050)}
+.filters-vinho .btn.ghost-danger{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.filters-vinho .btn.ghost-danger:hover{background:var(--vinho-700);border-color:var(--vinho-700)}
+
+.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;align-items:end}
 .field{display:flex;flex-direction:column;gap:5px}
 .field label{font-size:11.5px;font-weight:500;color:var(--ink-2)}
 .field select,.field input{

@@ -10,17 +10,17 @@ colunas:
   identificador:
   - unidade_orcamentaria_codigo
   - plano_trabalho_codigo
-  - nt_emenda_no
+  - nota_tecnica_emenda_parlamentar_federal_numero
   texto:
-  - nt_emenda_nome
+  - nota_tecnica_emenda_parlamentar_federal_nome
 sentinelas:
   plano_trabalho_codigo: ['99999999']
   unidade_orcamentaria_codigo: ['9999']
 renomear:
   unidade_orcamentaria_codigo: cd_uo
   plano_trabalho_codigo: cd_plano_trabalho  # FK -> 03
-  nt_emenda_no: nr_emenda
-  nt_emenda_nome: nm_parlamentar
+  nota_tecnica_emenda_parlamentar_federal_numero: nr_emenda
+  nota_tecnica_emenda_parlamentar_federal_nome: nm_parlamentar
   nota_tecnica_emenda_parlamentar_federal_situacao: fl_emenda_parlamentar_federal
 booleanos:
   fl_emenda_parlamentar_federal:

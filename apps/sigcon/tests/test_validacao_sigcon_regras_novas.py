@@ -1,4 +1,4 @@
-"""
+﻿"""
 Regras do catálogo SIGCON acrescentadas na Fase 3: limites de exceção conhecida,
 encoding (mojibake), volumetria histórica, arquivos de entrada, colisões de plano
 compartilhado, domínio de valores, datas e o fuso das colunas dh_/dt_.
@@ -307,7 +307,7 @@ def test_arquivos_esperados_vem_de_fontes_e_cobrem_as_tabelas_sigcon(tmp_path):
         esperados = arquivos.arquivos_esperados(PREFIXO)
 
     assert set(esperados) == set(volumetria.tabelas_com_prefixo(PREFIXO))
-    assert esperados["sigcon_convenio"] == tmp_path / "raw" / "sigcon" / "dcgce_convenio.xlsx"
+    assert esperados["sigcon_convenio"] == tmp_path / "raw" / "sigcon" / "sigcon_convenio.csv"
 
 
 def test_todos_presentes_e_recentes_passa(raw_sigcon):
@@ -316,17 +316,17 @@ def test_todos_presentes_e_recentes_passa(raw_sigcon):
 
 
 def test_arquivo_ausente_e_listado(raw_sigcon):
-    (raw_sigcon / "raw" / "sigcon" / "dcgce_convenio.xlsx").unlink()
+    (raw_sigcon / "raw" / "sigcon" / "sigcon_convenio.csv").unlink()
 
     qt, amostra = arquivos.teste_arquivos_ausentes(PREFIXO)
 
     assert qt == 1
     assert amostra[0]["fonte"] == "sigcon_convenio"
-    assert amostra[0]["arquivo"].endswith("dcgce_convenio.xlsx")
+    assert amostra[0]["arquivo"].endswith("sigcon_convenio.csv")
 
 
 def test_arquivo_ausente_nao_conta_como_antigo(raw_sigcon):
-    (raw_sigcon / "raw" / "sigcon" / "dcgce_convenio.xlsx").unlink()
+    (raw_sigcon / "raw" / "sigcon" / "sigcon_convenio.csv").unlink()
 
     assert arquivos.teste_arquivos_antigos(PREFIXO) == (0, [])
 
@@ -337,7 +337,7 @@ def _envelhecer(caminho, dias):
 
 
 def test_arquivo_com_mais_de_n_dias_e_alerta(raw_sigcon):
-    _envelhecer(raw_sigcon / "raw" / "sigcon" / "dcgce_Geral.xlsx", 10)
+    _envelhecer(raw_sigcon / "raw" / "sigcon" / "sigcon_convenio_geral.csv", 10)
 
     qt, amostra = arquivos.teste_arquivos_antigos(PREFIXO)  # padrão: 7 dias
 
@@ -347,7 +347,7 @@ def test_arquivo_com_mais_de_n_dias_e_alerta(raw_sigcon):
 
 
 def test_limite_de_dias_e_configuravel_por_setting(raw_sigcon):
-    _envelhecer(raw_sigcon / "raw" / "sigcon" / "dcgce_Geral.xlsx", 10)
+    _envelhecer(raw_sigcon / "raw" / "sigcon" / "sigcon_convenio_geral.csv", 10)
 
     with override_settings(SIGCON_RAW_MAX_DIAS=30):
         assert arquivos.teste_arquivos_antigos(PREFIXO) == (0, [])
