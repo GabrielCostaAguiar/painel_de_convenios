@@ -1,0 +1,95 @@
+fonte: siafi_despesa_rp
+descricao: >
+  Despesa de Restos a Pagar do SIAFI-MG por convênio (export do BusinessObjects,
+  arquivo único siafi_despesa_rp.csv). NÃO é a mesma estrutura da siafi_despesa: aqui
+  a linha é o empenho de ORIGEM (número e ano do empenho inscrito em RP) com os
+  movimentos de restos a pagar (inscrito, pago, cancelado, retido e anulações,
+  processado e não processado). Não tem "Ano Exercício" nem "Número Empenho" do
+  exercício. Grão: um empenho de origem por convênio/unidade/classificação (sem chave
+  natural; repetição legítima por credor/item). A silver só tipa; filtro de UOs, tipo
+  SIAFI e zeros à esquerda do nr_siafi ficam na gold.
+colunas:
+  data:
+  - data_registro_doc_empenho
+  inteiro:
+  - ano_empenho_origem_restos_a_pagar
+  valor:
+  - valor_retencao_processado
+  - valor_retencao_nao_processado
+  - valor_restabelecido_processado
+  - valor_restabelecido_nao_processado
+  - valor_pago_processado
+  - valor_pago_nao_processado
+  - valor_liquidado_retido
+  - valor_inscrito_processado
+  - valor_inscrito_nao_processado
+  - valor_despesa_liquidada
+  - valor_cancelado_processado
+  - valor_cancelado_nao_processado
+  - valor_anulacao_retencao_processado
+  - valor_anulacao_retencao_nao_proc
+  - valor_anulacao_pagto_nao_processado
+  - valor_anulacao_pagamento_processado
+  identificador:
+  - unidade_orcamentaria_-_codigo
+  - tipo_contratoconvenio_entrada_-_cod
+  - contratoconvenio_entrada
+  - empenho_origem_restos_a_pagar
+  - unid_programacao_gasto_-_codigo
+  - projeto_atividade_-_codigo
+  - categoria_economica_despesa_-codigo
+  - grupo_despesa_-_codigo
+  - modalidade_aplicacao_-_codigo
+  - elemento_despesa_-_codigo
+  - item_despesa_-_codigo
+  - natureza_despesa_origem_dea
+  - elemento_origem_dea
+  - fonte_recurso_-_codigo
+  - procedencia_-_codigo
+  - unidade_executora_-_codigo
+  - cnpj_cpf_credor_-_formatado
+  texto:
+  - unid_programacao_gasto_-_descricao
+  - razao_social_credor
+renomear:
+  unidade_orcamentaria_-_codigo: cd_uo
+  tipo_contratoconvenio_entrada_-_cod: cd_tipo_siafi
+  contratoconvenio_entrada: nr_siafi
+  empenho_origem_restos_a_pagar: nr_empenho_origem
+  ano_empenho_origem_restos_a_pagar: nr_ano_empenho_origem
+  data_registro_doc_empenho: dt_empenho
+  unid_programacao_gasto_-_codigo: cd_upg
+  unid_programacao_gasto_-_descricao: ds_upg
+  projeto_atividade_-_codigo: cd_acao
+  categoria_economica_despesa_-codigo: cd_categoria_economica
+  grupo_despesa_-_codigo: cd_grupo_despesa
+  modalidade_aplicacao_-_codigo: cd_modalidade_aplicacao
+  elemento_despesa_-_codigo: cd_elemento_despesa
+  item_despesa_-_codigo: cd_item_despesa
+  natureza_despesa_origem_dea: cd_natureza_dea
+  elemento_origem_dea: cd_elemento_dea
+  fonte_recurso_-_codigo: cd_fonte_recurso
+  procedencia_-_codigo: cd_procedencia
+  unidade_executora_-_codigo: cd_ue
+  valor_retencao_processado: vl_retencao_processado
+  valor_retencao_nao_processado: vl_retencao_nao_processado
+  valor_restabelecido_processado: vl_restabelecido_processado
+  valor_restabelecido_nao_processado: vl_restabelecido_nao_processado
+  valor_pago_processado: vl_pago_processado
+  valor_pago_nao_processado: vl_pago_nao_processado
+  valor_liquidado_retido: vl_liquidado_retido
+  valor_inscrito_processado: vl_inscrito_processado
+  valor_inscrito_nao_processado: vl_inscrito_nao_processado
+  valor_despesa_liquidada: vl_liquidado
+  valor_cancelado_processado: vl_cancelado_processado
+  valor_cancelado_nao_processado: vl_cancelado_nao_processado
+  valor_anulacao_retencao_processado: vl_anulacao_retencao_processado
+  valor_anulacao_retencao_nao_proc: vl_anulacao_retencao_nao_processado
+  valor_anulacao_pagto_nao_processado: vl_anulacao_pagto_nao_processado
+  valor_anulacao_pagamento_processado: vl_anulacao_pagamento_processado
+  cnpj_cpf_credor_-_formatado: nr_cnpj_cpf_credor
+  razao_social_credor: nm_credor
+derivadas:
+  siafi_uo:
+    funcao: montar_siafi_uo_sem_zeros
+    args: [nr_siafi, cd_uo]

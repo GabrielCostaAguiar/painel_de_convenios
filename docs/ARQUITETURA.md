@@ -361,6 +361,15 @@ usar o componente (sem mudança visível).
 ### Execução Estadual
 - `siafi_uo` + exercício. Anos fechados carregados uma vez; diário só exercício corrente e restos a
   pagar **(alvo v1.1)**.
+- `siafi_uo` das fontes SIAFI = `nr_siafi` sem zeros à esquerda + `cd_uo` (`montar_siafi_uo_sem_zeros`),
+  a mesma chave do SIGCON.
+- **Convênio com mais de um `nr_siafi` (ou mais de uma UO).** Um convênio pode ser bloqueado e a execução
+  continuar em outro `nr_siafi`; ou o `nr_siafi` nasceu numa UO que foi extinta e a execução segue por outra
+  UO. Por isso há `siafi_uo` na execução (arrecadação, despesa) sem convênio no SIGCON com a mesma chave,
+  mesmo quando o `nr_siafi` existe no SIGCON com outra UO (`qualidade_dados.md` S9, T-G). Não é erro de
+  carga nem se corrige na fonte. A correspondência entre o número novo e o original é o papel do **SIAFI2**
+  (`depara_siafi`, hoje fora desta ligação): quando entrar na gold, essas chaves passam a ligar ao
+  convênio de origem.
 
 ### Entre sistemas
 - SIGCON × GRP: de-para `siafi_uo ↔ nr_grp` no app `referencia`, com origem, data e responsável
@@ -500,6 +509,10 @@ Uma linha por decisão: data, decisão, motivo. Mais recentes no fim.
 | 21/12/2026 | Fonte com vários CSVs de período (`siafi_receita_arrec_*.csv` (na época `siafi_receita_arrecadada_*.csv`; renomeado em 21/12/2026, ver linha seguinte)): `arquivo` do `sources.py` aceita curinga; o bronze empilha os arquivos e acrescenta `arquivo_origem`; uma tabela e um parquet por fonte; arquivo sem sufixo fora da carga. Tabelas SIAFI ficam no app `execucao` com `db_table` `siafi_<tabela>` | Mantém a regra dos 4 nomes e o loader genérico; linhagem por linha sem alterar o dado. Detalhes em `docs/siafi_receita_arrecadada.md` |
 | 21/12/2026 | Fontes de receita do SIAFI: `siafi_receita_arrecadada`, `siafi_receita_anulada`, `siafi_receita_reclassificada` e `siafi_receita_banco` (tabelas de mesmo nome; models `SiafiReceita*`). Os arquivos do BusinessObjects ficam com nome curto: `siafi_receita_arrec_*`, `siafi_receita_anu_*`, `siafi_receita_recla_*` e `siafi_receita_banco_*` | O BusinessObjects (fonte do SIGCON, GRP, SIAFI e outros) não exporta arquivo com nome acima de 31 caracteres, e `siafi_receita_arrecadada_2023_2026` tem 34. O nome do arquivo não precisa ser igual ao da fonte (só `arquivo` do `sources.py` os liga); a regra dos 4 nomes vale para chave, YAML, parquet e `partial`. Passou por um nome intermediário (`siafi_arrecadacao`), descartado no mesmo dia: as 4 fontes são atualizadas juntas e `arrecadacao` é o conjunto todo (arrecadada + anulada + reclassificada + banco), então nenhuma delas podia ter esse nome. Migrations 0003 a 0005 |
 | 21/12/2026 | `unificar:` no YAML da silver e fontes `siafi_receita_anulada`, `siafi_receita_reclassificada` e `siafi_receita_banco` (models `SiafiReceitaAnulada`, `SiafiReceitaReclassificada`, `SiafiReceitaBanco`, migration 0004) | O layout dos CSVs de período muda (colunas renomeadas ou novas em 2023); `unificar` junta as colunas equivalentes na silver sem descartar dado e sem condicionar o motor a uma fonte. Valor de anulação fica negativo e `nr_siafi` sem zeros como vêm; a gold normaliza. Detalhes em `docs/siafi_receitas_anulada_reclassificada_banco.md` |
+| 22/12/2026 | Restos a pagar do SIAFI é uma fonte própria, `siafi_despesa_rp` (fonte, YAML, model `SiafiDespesaRp`, tabela `siafi_despesa_rp`), separada de `siafi_despesa`; o `arquivo` da despesa passa a `siafi_despesa_20*.csv` | O `siafi_despesa_rp.csv` tem outro grão (empenho de origem) e outros valores (movimentos de RP); o glob antigo o misturaria à despesa do exercício |
+| 22/12/2026 | `siafi_uo` das fontes SIAFI (`arrecadada`, `anulada`, `reclassificada`, `banco`, `despesa`, `despesa_rp`) usa `montar_siafi_uo_sem_zeros`: SIAFI sem zeros à esquerda + UO; `nr_siafi` fica como veio da fonte | O SIGCON guarda o SIAFI sem zeros e parte dos exports SIAFI o traz com 7 caracteres; sem isso a chave não casa (arrecadação: 110.939 → 139.226 linhas ligadas) |
+| 22/12/2026 | Validação da Execução (`validar_execucao`, `dq_resultado_validacao_execucao`): só mede, nada é corrigido; exceções da fonte em `limites.py` (ALERTA até o limite, ERRO acima); raw × silver × banco conferidos arquivo por arquivo (`teste_raw_x_banco`) | A base espelha o SIAFI; correção só em extrema necessidade. Resultado em `docs/qualidade_dados.md` S9 |
+| 22/12/2026 | A remoção de linhas 100% vazias da silver ignora `arquivo_origem` (coluna de rastreio que o leitor acrescenta nas fontes de vários CSVs; `COLUNAS_DE_RASTREIO` em `silver.py`) | A coluna nunca está vazia e a linha em branco do BO (anulada: 1, reclassificada: 14) passava como dado; era o único caso em que a regra do §16 "linha 100% vazia é descartada" não valia |
 
 ---
 

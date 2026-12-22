@@ -1,0 +1,76 @@
+fonte: siafi_despesa
+descricao: >
+  Despesa do SIAFI-MG por convênio (export do BusinessObjects): um lançamento de
+  empenho com os valores empenhado, liquidado e pago orçamentário. Vários CSVs
+  anuais (siafi_despesa_AAAA.csv) compõem esta única tabela; a coluna arquivo_origem
+  (acrescentada no bronze) diz de qual veio cada linha. O layout muda em 2022:
+  "Natureza DespesaItem Especial - Cod" vira "Natureza Despesa Origem DEA" (mesmo
+  conteúdo: natureza de 8 dígitos ou 0; o bloco unificar junta) e surge "Elemento
+  origem DEA". Os dois campos DEA só existem de 2022 em diante (cd_elemento_dea é
+  nulo até 2021). Grão: um lançamento de empenho (sem chave natural — a repetição
+  é legítima; nr_empenho + nr_ano_empenho + UO identificam o empenho, mas podem
+  repetir por credor/item). A silver só tipa; filtro de UOs, tipo SIAFI e zeros à
+  esquerda do nr_siafi ficam na gold.
+unificar:
+  natureza_despesaitem_especial_-_cod: [natureza_despesa_origem_dea]
+colunas:
+  data:
+  - data_registro_doc_empenho
+  inteiro:
+  - ano_exercicio_dados_empenho
+  valor:
+  - valor_despesa_empenhada
+  - valor_despesa_liquidada
+  - valor_pago_orcamentario
+  identificador:
+  - unidade_orcamentaria_-_codigo
+  - tipo_contratoconvenio_entrada_-_cod
+  - contratoconvenio_entrada
+  - numero_empenho
+  - unidade_executora_-_codigo
+  - unid_programacao_gasto_-_codigo
+  - projeto_atividade_-_codigo
+  - categoria_economica_despesa_-codigo
+  - grupo_despesa_-_codigo
+  - modalidade_aplicacao_-_codigo
+  - elemento_despesa_-_codigo
+  - item_despesa_-_codigo
+  - natureza_despesaitem_especial_-_cod
+  - fonte_recurso_-_codigo
+  - procedencia_-_codigo
+  - cnpj_cpf_credor_-_formatado
+  - elemento_origem_dea
+  texto:
+  - unid_programacao_gasto_-_descricao
+  - razao_social_credor
+  - arquivo_origem
+renomear:
+  unidade_orcamentaria_-_codigo: cd_uo
+  tipo_contratoconvenio_entrada_-_cod: cd_tipo_siafi
+  contratoconvenio_entrada: nr_siafi
+  ano_exercicio_dados_empenho: nr_ano_empenho
+  numero_empenho: nr_empenho
+  data_registro_doc_empenho: dt_empenho
+  unidade_executora_-_codigo: cd_ue
+  unid_programacao_gasto_-_codigo: cd_upg
+  unid_programacao_gasto_-_descricao: ds_upg
+  projeto_atividade_-_codigo: cd_acao
+  categoria_economica_despesa_-codigo: cd_categoria_economica
+  grupo_despesa_-_codigo: cd_grupo_despesa
+  modalidade_aplicacao_-_codigo: cd_modalidade_aplicacao
+  elemento_despesa_-_codigo: cd_elemento_despesa
+  item_despesa_-_codigo: cd_item_despesa
+  natureza_despesaitem_especial_-_cod: cd_natureza_dea
+  fonte_recurso_-_codigo: cd_fonte_recurso
+  procedencia_-_codigo: cd_procedencia
+  valor_despesa_empenhada: vl_empenhado
+  valor_despesa_liquidada: vl_liquidado
+  valor_pago_orcamentario: vl_pago_orcamentario
+  cnpj_cpf_credor_-_formatado: nr_cnpj_cpf_credor
+  razao_social_credor: nm_credor
+  elemento_origem_dea: cd_elemento_dea
+  arquivo_origem: nm_arquivo_origem
+derivadas:
+  siafi_uo:
+    funcao: montar_siafi_uo_sem_zeros
+    args: [nr_siafi, cd_uo]

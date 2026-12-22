@@ -3,16 +3,20 @@ descricao: >
   Arrecadação por conta bancária do SIAFI-MG (export do BusinessObjects): o mesmo
   convênio/fonte, com o banco, a agência e a conta onde o valor entrou. Vários CSVs
   de período (siafi_receita_banco_*.csv) compõem esta única tabela; arquivo_origem
-  diz de qual veio cada linha. O layout muda por período: o ano exercício só existe
-  de 2023 em diante, e o "Formatado" só em 2002-2017. "Classificacao Receita" tem
-  o código sem pontos até 2022 e o formato com pontos em 2023+ (duas colunas com o
-  mesmo nome normalizado, juntadas pelo bloco unificar; o formato fica misto e a
-  gold normaliza). Grão: um lançamento por conta (sem chave natural). A silver só tipa.
+  diz de qual veio cada linha. O layout muda em 2022: "Ano Exercício Dados Receita Orçam" vira "Ano Exercício"
+  (juntadas pelo unificar) e "Classificacao Receita" deixa de ser o código sem pontos
+  (2002-2021, com o formatado em coluna própria) para ser o formatado com pontos
+  (2022+, com o código em "Classificacao Receita - Código"). Por isso
+  cd_classificacao_receita fica MISTO (sem pontos até 2021, com pontos de 2022 em
+  diante) e a gold normaliza (replace de '.'); cd_classificacao_receita_codigo só
+  existe de 2022 em diante. Grão: um lançamento por conta (sem chave natural). A silver só tipa.
 unificar:
-  classificacao_receita: []
+  ano_exercicio_dados_receita_orcam: [ano_exercicio]
+  classificacao_receita_-_formatado: []   # com e sem acento no cabeçalho (2018+)
+  classificacao_receita: []               # idem
 colunas:
   inteiro:
-  - ano_exercicio
+  - ano_exercicio_dados_receita_orcam
   valor:
   - valor_arrecadado_liquido
   identificador:
@@ -22,6 +26,7 @@ colunas:
   - fonte_recurso_-_codigo
   - classificacao_receita_-_formatado
   - classificacao_receita
+  - classificacao_receita_-_codigo
   - banco_-_codigo
   - agencia_bancaria_-_codigo
   - conta_bancaria_-_numero
@@ -33,9 +38,10 @@ renomear:
   tipo_contratoconvenio_entrada_-_cod: cd_tipo_siafi
   contratoconvenio_entrada: nr_siafi
   fonte_recurso_-_codigo: cd_fonte_recurso
-  ano_exercicio: nr_ano_exercicio
+  ano_exercicio_dados_receita_orcam: nr_ano_exercicio
   classificacao_receita_-_formatado: cd_classificacao_receita_formatado
   classificacao_receita: cd_classificacao_receita
+  classificacao_receita_-_codigo: cd_classificacao_receita_codigo
   valor_arrecadado_liquido: vl_arrecadado_liquido
   banco_-_nome: nm_banco
   banco_-_codigo: cd_banco
@@ -44,5 +50,5 @@ renomear:
   arquivo_origem: nm_arquivo_origem
 derivadas:
   siafi_uo:
-    funcao: montar_siafi_uo
+    funcao: montar_siafi_uo_sem_zeros
     args: [nr_siafi, cd_uo]

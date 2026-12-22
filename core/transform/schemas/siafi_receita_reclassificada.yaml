@@ -2,11 +2,11 @@ fonte: siafi_receita_reclassificada
 descricao: >
   Receita reclassificada do SIAFI-MG (lado DESTINO da reclassificação; o convênio,
   a fonte e a classificação são os de destino). Vários CSVs de período
-  (siafi_receita_recla_*.csv) compõem esta única tabela; arquivo_origem diz de
-  qual veio cada linha. O layout muda em 2023: "Classificacao Rec Destino -
+  (siafi_receita_reclassific_AAAA.csv) compõem esta única tabela; arquivo_origem diz de
+  qual veio cada linha. O layout muda em 2022: "Classificacao Rec Destino -
   Form/Descricao" viram "Classificacao Receita - Formatado/Descricao" e some o
   código sem pontos ("Classificacao Receita"); o bloco unificar junta as versões.
-  cd_classificacao_receita fica nulo de 2023 em diante.
+  cd_classificacao_receita fica nulo de 2022 em diante.
   Grão: um lançamento de reclassificação (sem chave natural). A silver só tipa.
 unificar:
   classificacao_rec_destino_-_form: [classificacao_receita_-_formatado]
@@ -39,5 +39,5 @@ renomear:
   arquivo_origem: nm_arquivo_origem
 derivadas:
   siafi_uo:
-    funcao: montar_siafi_uo
+    funcao: montar_siafi_uo_sem_zeros
     args: [nr_siafi, cd_uo]

@@ -76,7 +76,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from .chaves import montar_siafi_uo
+from .chaves import montar_siafi_uo, montar_siafi_uo_sem_zeros
 from .utils import (
     MAPA_BOOLEANO,
     limpar_colunas_padronizadas,
@@ -95,6 +95,7 @@ SCHEMAS_DIR = Path(__file__).parent / "schemas"
 # genericamente (não condicionada a nome de fonte) e registre aqui.
 FUNCOES_DERIVADAS = {
     "montar_siafi_uo": montar_siafi_uo,
+    "montar_siafi_uo_sem_zeros": montar_siafi_uo_sem_zeros,
 }
 
 
@@ -189,6 +190,9 @@ def _carregar_schema(nome_fonte: str) -> dict:
 # "99999999", "-3") NÃO entram: têm texto, e a linha fica.
 _SEM_DADO = frozenset({"", "N/A"})
 
+# Colunas que o pipeline acrescenta (não vêm da fonte) e não contam para "linha vazia".
+COLUNAS_DE_RASTREIO = ("arquivo_origem",)
+
 
 def _remover_linhas_vazias(df: pd.DataFrame, nome: str) -> pd.DataFrame:
     """
@@ -201,7 +205,11 @@ def _remover_linhas_vazias(df: pd.DataFrame, nome: str) -> pd.DataFrame:
     "9999") NÃO é vazia e fica. Regra do dono dos dados: nenhuma linha com
     algum dado é excluída.
     """
-    vazia = df.apply(lambda coluna: coluna.str.strip().isin(_SEM_DADO)).all(axis=1)
+    # `arquivo_origem` é acrescentada pelo leitor (core/ingestion/readers.py) nas fontes de
+    # vários CSVs e nunca está vazia: contando-a, a linha em branco do BusinessObjects
+    # ("";"";...) deixava de ser "100% vazia" e era carregada. É rastreabilidade, não dado.
+    dados = df.drop(columns=[c for c in COLUNAS_DE_RASTREIO if c in df.columns])
+    vazia = dados.apply(lambda coluna: coluna.str.strip().isin(_SEM_DADO)).all(axis=1)
     removidas = int(vazia.sum())
     if removidas:
         logger.info("Linhas 100%% vazias removidas em '%s': %d", nome, removidas)
@@ -227,8 +235,16 @@ def _mascara_repetem_cabecalho(df: pd.DataFrame) -> pd.Series:
     coluna. Não remove nada."""
     if df.empty:
         return pd.Series(False, index=df.index)
-    normalizado = df.astype(str).map(normalizar_coluna)
-    return (normalizado == pd.Series(df.columns, index=df.columns)).all(axis=1)
+    # Coluna a coluna, só sobre as linhas ainda candidatas e só nos valores
+    # distintos (normalizar célula a célula não escala para ~1M de linhas).
+    mascara = pd.Series(True, index=df.index)
+    for coluna in df.columns:
+        if not mascara.any():
+            break
+        valores = df.loc[mascara, coluna].astype(str)
+        casa = {v: normalizar_coluna(v) == coluna for v in valores.unique()}
+        mascara.loc[mascara] = valores.map(casa).to_numpy()
+    return mascara
 
 
 # ---------------------------------------------------------------------------
@@ -316,7 +332,12 @@ def _aplicar_unificar(df: pd.DataFrame, regras: dict, nome: str) -> pd.DataFrame
                 "ALERTA '%s': %d linha(s) com valor em mais de uma coluna de %s; vale '%s'",
                 nome, conflito, nomes, destino,
             )
-        unida = bloco.bfill(axis=1).iloc[:, 0].fillna("")
+        # 1º não vazio na ordem das colunas; fillna coluna a coluna (bfill(axis=1)
+        # transpõe o frame inteiro e não escala para ~1M de linhas)
+        unida = bloco.iloc[:, 0]
+        for k in range(1, bloco.shape[1]):
+            unida = unida.fillna(bloco.iloc[:, k])
+        unida = unida.fillna("")
         restantes = df.drop(columns=df.columns[posicoes])
         restantes.insert(min(posicoes), destino, unida)
         logger.info("Unificar '%s': %d coluna(s) → '%s'", nome, len(posicoes), destino)

@@ -470,3 +470,101 @@ Bloco de validação no fim de `apps/sigcon/sql/gold/007_vw_prorrogacao_oficio_s
 | 5 | Datas de término e publicação preenchidas, gold x fonte | diferença 0 e 0 | ✅ |
 
 As duas views não têm coluna de valor, por isso não há teste de soma.
+
+---
+
+## S9. Execução Estadual (SIAFI): validação das fontes
+
+Catálogo em `apps/execucao/validacao/catalogo.py`; comando `validar_execucao`; resultado em
+`dq_resultado_validacao_execucao`. Limites das exceções em `apps/execucao/validacao/limites.py`.
+Medido em 22/12/2026, com a base carregada. A base é um espelho do SIAFI: nada foi corrigido.
+
+### Resultado da execução (82 testes: 73 passaram, 9 em ALERTA, nenhum em ERRO)
+
+| Teste | Tabela | Falhas | Classificação | Severidade |
+|---|---|---|---|---|
+| T-E08 | siafi_despesa | 4 | Empenho registrado em janeiro do exercício seguinte | ALERTA (limite 4) |
+| T-E09 | siafi_despesa_rp | 435 | Data do documento em ano diferente do ano do empenho de origem | ALERTA (limite 435) |
+| T-F04 | siafi_despesa_rp | 2 | Pago não processado maior que o inscrito | ALERTA (limite 2) |
+| T-G01 | siafi_receita_arrecadada | 651 chaves | `siafi_uo` sem convênio no SIGCON | ALERTA (informativo) |
+| T-G02 | siafi_receita_anulada | 248 chaves | idem | ALERTA (informativo) |
+| T-G03 | siafi_receita_reclassificada | 6 chaves | idem | ALERTA (informativo) |
+| T-G04 | siafi_receita_banco | 651 chaves | idem | ALERTA (informativo) |
+| T-G05 | siafi_despesa | 536 chaves | idem | ALERTA (informativo) |
+| T-G06 | siafi_despesa_rp | 335 chaves | idem | ALERTA (informativo) |
+
+O limite diz "este defeito da fonte já existe": abaixo ou igual a ele o teste grava ALERTA; acima, ERRO.
+
+### Volumetria
+
+Raw, silver e banco conferem **arquivo por arquivo** (T-A02), contando as linhas do CSV sem o
+cabeçalho e sem a linha fisicamente vazia do rodapé do BO (1 por CSV de período; não é dado).
+
+| Tabela | Linhas |
+|---|---|
+| siafi_receita_arrecadada | 153.077 |
+| siafi_receita_anulada | 4.820 |
+| siafi_receita_reclassificada | 99 |
+| siafi_receita_banco | 25.458 |
+| siafi_despesa | 1.027.903 |
+| siafi_despesa_rp | 66.063 |
+
+### Linhas em branco (anulada e reclassificada): excluídas na silver
+
+O BO devolve, em alguns CSVs de período, uma linha só de células vazias (`"";"";...`): 1 na
+anulada (arquivo de 2020) e 14 na reclassificada (uma por arquivo, de 2002 em diante). A regra
+da silver (ARQUITETURA §16: linha 100% vazia é descartada, com log) não as pegava: o leitor
+(`core/ingestion/readers.py`) acrescenta a coluna `arquivo_origem` nas fontes de vários CSVs,
+ela nunca está vazia, e a linha deixava de ser "100% vazia". Correção em
+`_remover_linhas_vazias` (`core/transform/silver.py`): `arquivo_origem` é rastreabilidade e não
+conta como dado (constante `COLUNAS_DE_RASTREIO`). Resultado: anulada 4.821 → 4.820 e
+reclassificada 113 → 99 linhas; as demais fontes não tinham linha em branco. Agora T-C02 e T-C03
+(chave nula) passam sem limite. A contagem do raw (T-A02) também ignora a linha 100% vazia.
+
+### Exceções conhecidas de siafi_despesa e siafi_despesa_rp
+
+- **T-E08, 4 linhas** (ids 506982, 506983, 518228 e 896211): empenho com data nos primeiros
+  dias de janeiro do ano seguinte ao `nr_ano_empenho`. Plausível (encerramento do exercício);
+  o painel não deve filtrar por ano da data sem considerar isso.
+- **T-E09, 435 linhas:** em restos a pagar, `dt_empenho` é a data do documento e pode cair em
+  ano diferente do `nr_ano_empenho_origem` (1999 a 2023).
+- **T-F04, 2 linhas:** `vl_pago_nao_processado` maior que `vl_inscrito_nao_processado`.
+  Defeito da fonte, registrado e não corrigido.
+- Sem duplicata de linha inteira, sem chave nula, sem valor negativo e com liquidado ≤ empenhado
+  e pago ≤ liquidado na despesa.
+
+### Restos a pagar é outro fluxo (siafi_despesa_rp)
+
+O `siafi_despesa_rp.csv` tem layout diferente do `siafi_despesa_AAAA.csv`: a linha é o empenho
+de ORIGEM (`nr_empenho_origem`, `nr_ano_empenho_origem`) e os valores são movimentos de RP
+(inscrito, pago, cancelado, retido, restabelecido e anulações, processado e não processado), não
+o empenhado/liquidado/pago do exercício. Por isso tem fonte, YAML, model e testes próprios. O
+`arquivo` da despesa passou a `siafi_despesa_20*.csv` e o teste T-A04 garante que nenhuma
+linha de RP entre na despesa.
+
+### Chaves, zeros à esquerda e ligação com o SIGCON
+
+- O SIGCON guarda o SIAFI **sem** zeros à esquerda (`34` + `1071` = `341071`); os exports de
+  arrecadação e de banco do SIAFI trazem o número com zeros a 7 caracteres (`0000034`). Os
+  de despesa, anulada e reclassificada vêm sem zeros ou mistos. O `siafi_uo` das seis tabelas
+  é montado com `montar_siafi_uo_sem_zeros` (zeros do SIAFI tirados só na chave). `nr_siafi` e
+  `cd_tipo_siafi` ficam como vieram da fonte; a gold normaliza para exibição.
+- Efeito medido na arrecadação: linhas ligadas ao SIGCON de 110.939 para 139.226. No banco
+  (`siafi_receita_banco`), de 18.930 para 23.016.
+- T-D13 a T-D18 conferem que `siafi_uo` = `nr_siafi` sem zeros + `cd_uo`, nas seis tabelas.
+- T-G01 a T-G06 são só informativos: `siafi_uo` da execução sem convênio no SIGCON. Causa de negócio
+  (confirmada pelo dono dos dados): o convênio é bloqueado e a execução continua em **outro
+  `nr_siafi`**, ou o `nr_siafi` começou numa UO que foi extinta e a execução segue por **outra UO**.
+  Exemplos na arrecadação: `nr_siafi` 9001729 aparece com as UOs 1591 (até 02/01/2020) e 1221 (de
+  14/02/2020 em diante); 9007444 com a UO 1591 (até 02/01/2020). Nos três casos o `nr_siafi` existe no
+  SIGCON com outra UO. A correspondência entre o número gerado e o original é o papel do **SIAFI2**
+  (`depara_siafi`): quando ele entrar na ligação (SIAFI2), esses casos ganham correspondência com o
+  convênio. Não se corrige na fonte; até lá ficam como ALERTA.
+- `siafi_receita_banco` fecha com `siafi_receita_arrecadada` por (`nr_siafi`, `cd_uo`): 4.295
+  convênios, 0 divergências (T-F05).
+
+### Formatos observados (ALERTA se mudar)
+
+`cd_tipo_siafi` vem como `'4'`/`'5'`/`'8'` na anulada, reclassificada e despesa, e `'04'`/`'05'`/`'08'`
+na arrecadada e no banco; o teste T-D aceita os dois. CNPJ/CPF do credor: 14 (CPF) ou 18
+(CNPJ) caracteres formatados. `cd_natureza_dea`: 8 dígitos ou `0` na despesa; 8 dígitos em RP.

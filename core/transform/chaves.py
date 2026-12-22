@@ -124,6 +124,23 @@ def montar_siafi_uo(
     return resultado.rename(coluna_resultado).astype("string")
 
 
+def montar_siafi_uo_sem_zeros(
+    siafi: pd.Series,
+    uo: pd.Series,
+    coluna_resultado: str = "siafi_uo",
+) -> pd.Series:
+    """
+    Igual a `montar_siafi_uo`, mas tira os zeros à esquerda do número SIAFI antes de
+    concatenar. O SIGCON guarda o SIAFI sem zeros ("34" + "1071" = "341071"), enquanto
+    parte dos exports do SIAFI traz o número completado com zeros a 7 caracteres
+    ("0000034"); sem este ajuste a chave não casa. `nr_siafi` continua como veio da
+    fonte: só a CHAVE é normalizada. A UO não é alterada.
+    """
+    sem_zeros = siafi.astype("string").str.strip().str.lstrip("0")
+    # SIAFI só de zeros ("0000000") vira vazio -> chave nula, como o resto da regra
+    return montar_siafi_uo(sem_zeros, uo, coluna_resultado)
+
+
 # ---------------------------------------------------------------------------
 # De-para SIAFI_UO antigo → atual
 # ---------------------------------------------------------------------------

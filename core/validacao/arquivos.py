@@ -65,3 +65,65 @@ def teste_arquivos_antigos(prefixo, agora=None):
                     }
                 )
     return len(antigos), antigos
+
+
+def _linhas_do_csv(caminho, sep, encoding):
+    """Linhas de dados de um CSV (sem o cabeçalho). Linha 100% vazia (fisicamente vazia ou só
+    com células vazias/"N/A", o rodapé do BusinessObjects) não conta: a silver a remove."""
+    import csv
+
+    with open(caminho, encoding=encoding, newline="") as f:
+        leitor = csv.reader(f, delimiter=sep)
+        next(leitor, None)
+        return sum(1 for linha in leitor if any(c.strip() not in ("", "N/A") for c in linha))
+
+
+def teste_raw_x_banco(prefixo):
+    """
+    (qt, amostra): arquivo de data/raw cujo número de linhas difere do que está no banco.
+
+    A comparação é por arquivo quando a tabela tem `nm_arquivo_origem` (CSVs de
+    período) e pelo total quando a fonte é um arquivo único. Arquivo que existe no
+    raw e não tem nenhuma linha no banco aparece com `linhas_banco` = 0.
+    """
+    from django.apps import apps
+    from django.db.models import Count
+
+    from core.ingestion.sources import FONTES
+
+    modelos = {m._meta.db_table: m for m in apps.get_models()}
+    divergencias = []
+    for tabela, padrao in arquivos_esperados(prefixo).items():
+        modelo = modelos[tabela]
+        opcoes = FONTES[tabela].opcoes_leitura or {}
+        sep = opcoes.get("sep", ";")
+        encoding = opcoes.get("encoding", "utf-8")
+        arquivos = caminhos_existentes(padrao)
+        por_arquivo = "nm_arquivo_origem" in {c.name for c in modelo._meta.concrete_fields}
+        if por_arquivo:
+            banco = dict(
+                modelo.objects.values_list("nm_arquivo_origem")
+                .annotate(n=Count("pk"))
+                .values_list("nm_arquivo_origem", "n")
+            )
+            for caminho in arquivos:
+                n_raw = _linhas_do_csv(caminho, sep, encoding)
+                n_banco = banco.pop(caminho.name, 0)
+                if n_raw != n_banco:
+                    divergencias.append(
+                        {"fonte": tabela, "arquivo": caminho.name,
+                         "linhas_raw": n_raw, "linhas_banco": n_banco}
+                    )
+            for nome, n_banco in banco.items():  # no banco, sem arquivo no raw
+                divergencias.append(
+                    {"fonte": tabela, "arquivo": nome, "linhas_raw": None, "linhas_banco": n_banco}
+                )
+        else:
+            n_raw = sum(_linhas_do_csv(c, sep, encoding) for c in arquivos)
+            n_banco = modelo.objects.count()
+            if n_raw != n_banco:
+                divergencias.append(
+                    {"fonte": tabela, "arquivo": padrao.name,
+                     "linhas_raw": n_raw, "linhas_banco": n_banco}
+                )
+    return len(divergencias), divergencias

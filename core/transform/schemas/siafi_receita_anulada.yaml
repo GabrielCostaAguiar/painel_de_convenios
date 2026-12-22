@@ -1,12 +1,12 @@
 fonte: siafi_receita_anulada
 descricao: >
   Receita anulada do SIAFI-MG por convênio (export do BusinessObjects). Vários
-  CSVs de período (siafi_receita_anu_*.csv) compõem esta única tabela; a coluna
+  CSVs de período (siafi_receita_anulada_AAAA.csv) compõem esta única tabela; a coluna
   arquivo_origem (acrescentada no bronze) diz de qual veio cada linha.
-  O layout muda em 2023: "Classificacao Receita Origem - Form/Desc" viram
+  O layout muda em 2022: "Classificacao Receita Origem - Form/Desc" viram
   "Classificacao Receita - Formatado/Descricao" e some o código sem pontos
   ("Origem-Codigo"); o bloco unificar junta as duas versões. cd_classificacao_receita
-  fica nulo de 2023 em diante (a gold deriva o tipo a partir do formatado).
+  fica nulo de 2022 em diante (a gold deriva o tipo a partir do formatado).
   Grão: um lançamento de anulação (sem chave natural). O valor vem NEGATIVO do SIAFI
   e assim é guardado. A silver só tipa.
 unificar:
@@ -40,5 +40,5 @@ renomear:
   arquivo_origem: nm_arquivo_origem
 derivadas:
   siafi_uo:
-    funcao: montar_siafi_uo
+    funcao: montar_siafi_uo_sem_zeros
     args: [nr_siafi, cd_uo]

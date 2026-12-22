@@ -484,7 +484,7 @@ FONTES: dict[str, FonteDados] = {
         # -----------------------------------------------------------------------
     "siafi_receita_arrecadada": FonteDados(
             nome="siafi_receita_arrecadada",
-            arquivo="siafi/siafi_receita_arrec_*.csv",
+            arquivo="siafi/siafi_receita_arrecadada_*.csv",
             formato="csv",
             descricao=(
                 "Tabela que consta todas as receitas arrecadadas"
@@ -494,7 +494,7 @@ FONTES: dict[str, FonteDados] = {
         ),
     "siafi_receita_anulada": FonteDados(
             nome="siafi_receita_anulada",
-            arquivo="siafi/siafi_receita_anu_*.csv",
+            arquivo="siafi/siafi_receita_anulada_*.csv",
             formato="csv",
             descricao=(
                 "Receita anulada do SIAFI"
@@ -504,12 +504,33 @@ FONTES: dict[str, FonteDados] = {
         ),
     "siafi_receita_reclassificada": FonteDados(
             nome="siafi_receita_reclassificada",
-            arquivo="siafi/siafi_receita_recla_*.csv",
+            arquivo="siafi/siafi_receita_reclassific_*.csv",
             formato="csv",
             descricao=(
                 "Receita reclassificada do SIAFI"
             ),
             # sep ';': export do BusinessObjects (Excel pt-BR); ',' é decimal. header=0: 1ª linha traz os nomes.
+            opcoes_leitura={"sep": ";", "encoding": "UTF-8", "header": 0},
+        ),
+    "siafi_despesa": FonteDados(
+            nome="siafi_despesa",
+            # só os CSVs anuais (siafi_despesa_AAAA.csv): o siafi_despesa_rp.csv tem outro layout
+            arquivo="siafi/siafi_despesa_20*.csv",
+            formato="csv",
+            descricao=(
+                "Despesa (empenho, liquidação e pagamento orçamentário) do SIAFI-MG por convênio"
+            ),
+            # sep ';': export do BusinessObjects (Excel pt-BR); ',' é decimal. header=0: 1ª linha traz os nomes.
+            opcoes_leitura={"sep": ";", "encoding": "UTF-8", "header": 0},
+        ),
+    "siafi_despesa_rp": FonteDados(
+            nome="siafi_despesa_rp",
+            arquivo="siafi/siafi_despesa_rp.csv",
+            formato="csv",
+            descricao=(
+                "Despesa de Restos a Pagar (inscrito, pago, cancelado, retido) do SIAFI-MG por convênio"
+            ),
+            # sep ';': export do BusinessObjects; ',' é decimal. header=0: 1ª linha traz os nomes.
             opcoes_leitura={"sep": ";", "encoding": "UTF-8", "header": 0},
         ),
     "siafi_receita_banco": FonteDados(

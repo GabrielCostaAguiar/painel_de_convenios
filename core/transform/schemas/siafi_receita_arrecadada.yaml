@@ -1,7 +1,7 @@
 fonte: siafi_receita_arrecadada
 descricao: >
   Receita arrecadada do SIAFI-MG por convênio (export do BusinessObjects). Várias
-  CSVs de período (siafi_receita_arrec_*.csv) compõem esta única tabela; a
+  CSVs de período (siafi_receita_arrecadada_AAAA.csv) compõem esta única tabela; a
   coluna arquivo_origem (acrescentada no bronze) diz de qual veio cada linha.
   Grão: um lançamento de arrecadação (sem chave natural — repetição legítima).
   A silver só tipa: tipo de receita (left da classificação), descrição do tipo
@@ -37,5 +37,5 @@ renomear:
   arquivo_origem: nm_arquivo_origem
 derivadas:
   siafi_uo:
-    funcao: montar_siafi_uo
+    funcao: montar_siafi_uo_sem_zeros
     args: [nr_siafi, cd_uo]
