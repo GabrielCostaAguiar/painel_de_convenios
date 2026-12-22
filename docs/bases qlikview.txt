@@ -4493,307 +4493,6 @@ Mapping LOAD * INLINE [
 
 
 
-monitoramento_contas_bacarias2:
-
-
-LOAD [Unidade Orçamentária - Código] as UO_banco, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco],  
-    (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso - Código] as [Fonte Recurso - Código_banco],  
-      [Valor Arrecadado Líquido] as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Código], 
-     [Agência Bancária - Código], 
-     [Conta Bancária - Número]
-FROM
-[Dados\qv_arrecadacao_receitas_2002-2014.xls]
-(biff, embedded labels, table is Arrecadada_Banco$)
- Where not match([Unidade Orçamentária - Código] ,'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orçamentária - Código] as UO_banco, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-      (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso - Código] as [Fonte Recurso - Código_banco],  
-     [Valor Arrecadado Líquido]  as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Código], 
-     [Agência Bancária - Código], 
-     [Conta Bancária - Número]
-FROM
-[Dados\qv_arrecadacao_receitas_2015-2017.xls]
-(biff, embedded labels, table is Arrecadada_Banco$)
- Where not match([Unidade Orçamentária - Código] ,'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-
-Concatenate
-
-LOAD [Unidade Orçamentária - Código] as UO_banco, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-     (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Código] as [Fonte Recurso - Código_banco],  
-     [Valor Arrecadado Líquido] as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Código], 
-     [Agência Bancária - Código], 
-     [Conta Bancária - Número]
-FROM
-Dados\qv_arrecadacao_receitas_2018.xls
-(biff, embedded labels, table is Arrecadada_Banco$)
- Where not match([Unidade Orçamentária - Código] ,'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
- 
-/* Concatenate
- 
-LOAD [Unidade Orçamentária - Código] as UO_banco, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-     (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Código] as [Fonte Recurso - Código_banco],  
-     [Valor Arrecadado Líquido] as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Código], 
-     [Agência Bancária - Código], 
-     [Conta Bancária - Número]
-FROM
-Dados\qv_arrecadacao_receitas_2019.xlsx
-(ooxml, embedded labels, table is Arrecadada_Banco) Where not match([Unidade Orçamentária - Código] ,'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');*/ //Base de dados 2019_2020 logo abaixo
-
-
-/*começo Marina 26/04/24 - atual
-
-Concatenate
-
-LOAD [Unidade Orcamentaria - Codigo] as UO_banco, 
-     ApplyMap('Mapa1',[Tipo ContratoConvenio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-      (1*[ContratoConvenio Entrada]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso - Codigo] as [Fonte Recurso - Código_banco],  
-     [Valor Arrecadado Liquido]  as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Codigo], 
-     [Agencia.Bancaria...Codigo], 
-     [Conta.Bancaria...Numero]
-FROM
-Dados\qv_arrecadacao_receitas_atual.xlsx
-(ooxml, embedded labels, table is Arrecadada_Banco$)
- Where not match([Unidade Orcamentaria - Codigo] ,'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-/* fim Marina 26/04/24 - atual*/
-
-/*teste2*/
-
-Concatenate
-LOAD [Unidade Orçamentária - Código] as UO_banco, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-     (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Código] as [Fonte Recurso - Código_banco],  
-     [Valor Arrecadado Líquido] as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Código], 
-     [Agência Bancária - Código], 
-     [Conta Bancária - Número]
-FROM
-[E:\QlikView\Siconv\Dados\qv_arrecadacao_receitas_2019_2020.xlsx]
-(ooxml, embedded labels, table is Arrecadada_Banco);
-
-Concatenate
-LOAD [Agencia Bancaria - Codigo] as [Agência Bancária - Código], 
-     [Conta Bancaria - Numero] as [Conta Bancária - Número], 
-     [Unidade Orcamentaria - Codigo] as UO_banco, 
-      ApplyMap('Mapa1',[Tipo ContratoConvenio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-     [ContratoConvenio Entrada] as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Codigo]as [Fonte Recurso - Código_banco], 
-     [Valor Arrecadado Liquido]as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Codigo]
-FROM
-[E:\QlikView\Siconv\Dados\qv_arrecadacao_receitas_2021_2022.xlsx]
-(ooxml, embedded labels, table is Arrecadada_Banco);
-
-Concatenate
-LOAD [Agencia Bancaria - Codigo] as [Agência Bancária - Código], 
-     [Conta Bancaria - Numero] as [Conta Bancária - Número], 
-     [Unidade Orcamentaria - Codigo] as UO_banco, 
-      ApplyMap('Mapa1',[Tipo ContratoConvenio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-     [ContratoConvenio Entrada] as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Codigo]as [Fonte Recurso - Código_banco], 
-     [Valor Arrecadado Liquido]as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Codigo]
-FROM
-[E:\QlikView\Siconv\Dados\qv_arrecadacao_receitas_2023.xlsx]
-(ooxml, embedded labels, table is Arrecadada_Banco);
-
-Concatenate
-LOAD [Agencia Bancaria - Codigo] as [Agência Bancária - Código], 
-     [Conta Bancaria - Numero] as [Conta Bancária - Número], 
-     [Unidade Orcamentaria - Codigo] as UO_banco, 
-      ApplyMap('Mapa1',[Tipo ContratoConvenio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-     [ContratoConvenio Entrada] as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Codigo]as [Fonte Recurso - Código_banco], 
-     [Valor Arrecadado Liquido]as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Codigo]
-FROM
-[E:\QlikView\Siconv\Dados\qv_arrecadacao_receitas_2024.xlsx]
-(ooxml, embedded labels, table is Arrecadada_Banco);
-
-Concatenate
-LOAD [Agencia Bancaria - Codigo] as [Agência Bancária - Código], 
-     [Conta Bancaria - Numero] as [Conta Bancária - Número], 
-     [Unidade Orcamentaria - Codigo] as UO_banco, 
-      ApplyMap('Mapa1',[Tipo ContratoConvenio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-     [ContratoConvenio Entrada] as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Codigo]as [Fonte Recurso - Código_banco], 
-     [Valor Arrecadado Liquido]as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Codigo]
-FROM
-[E:\QlikView\Siconv\Dados\qv_arrecadacao_receitas_2025.xlsx]
-(ooxml, embedded labels, table is Arrecadada_Banco);
-
-Concatenate
-LOAD [Agencia Bancaria - Codigo] as [Agência Bancária - Código], 
-     [Conta Bancaria - Numero] as [Conta Bancária - Número], 
-     [Unidade Orcamentaria - Codigo] as UO_banco, 
-      ApplyMap('Mapa1',[Tipo ContratoConvenio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-     [ContratoConvenio Entrada] as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Codigo]as [Fonte Recurso - Código_banco], 
-     [Valor Arrecadado Liquido]as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Codigo]
-FROM
-[E:\QlikView\Siconv\Dados\qv_arrecadacao_receitas_atual.xlsx]
-(ooxml, embedded labels, table is Arrecadada_Banco);
-
-/* Inicio fonte 73 e 74 */
-
-Concatenate
-
-LOAD [Unidade Orçamentária - Código] as UO_banco, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-    (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Código] as [Fonte Recurso - Código_banco],  
-     [Valor Arrecadado Líquido] as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Código], 
-     [Agência Bancária - Código], 
-     [Conta Bancária - Número]
-FROM
-Dados\qv_arrecadacao_receitas_73e74_atual.xlsx
-(ooxml, embedded labels, table is Arrecadada_Banco) 
-Where not match([Unidade Orçamentária - Código] ,'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orçamentária - Código] as UO_banco, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-    (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Código] as [Fonte Recurso - Código_banco],  
-     [Valor Arrecadado Líquido] as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Código], 
-     [Agência Bancária - Código], 
-     [Conta Bancária - Número]
-FROM
-Dados\qv_arrecadacao_receitas_73e74_2023_2025.xlsx
-(ooxml, embedded labels, table is Arrecadada_Banco) 
-Where not match([Unidade Orçamentária - Código] ,'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orçamentária - Código] as UO_banco, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-    (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Código] as [Fonte Recurso - Código_banco],  
-     [Valor Arrecadado Líquido] as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Código], 
-     [Agência Bancária - Código], 
-     [Conta Bancária - Número]
-FROM
-Dados\qv_arrecadacao_receitas_73e74_2021_2022.xlsx
-(ooxml, embedded labels, table is Arrecadada_Banco) 
-Where not match([Unidade Orçamentária - Código] ,'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orçamentária - Código] as UO_banco, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-    (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Código] as [Fonte Recurso - Código_banco],  
-     [Valor Arrecadado Líquido] as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Código], 
-     [Agência Bancária - Código], 
-     [Conta Bancária - Número]
-FROM
-Dados\qv_arrecadacao_receitas_73e74_2019_2020.xlsx
-(ooxml, embedded labels, table is Arrecadada_Banco) 
-Where not match([Unidade Orçamentária - Código] ,'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
- 
- Concatenate
-
-LOAD [Unidade Orçamentária - Código] as UO_banco, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-    (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Código] as [Fonte Recurso - Código_banco],  
-     [Valor Arrecadado Líquido] as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Código], 
-     [Agência Bancária - Código], 
-     [Conta Bancária - Número]
-FROM
-Dados\qv_arrecadacao_receitas_73e74_2018.xls
-(biff, embedded labels, table is Arrecadada_Banco$)
-Where not match([Unidade Orçamentária - Código] ,'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
- 
- Concatenate
-
-LOAD [Unidade Orçamentária - Código] as UO_banco, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-     (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Código] as [Fonte Recurso - Código_banco],  
-     [Valor Arrecadado Líquido] as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Código], 
-     [Agência Bancária - Código], 
-     [Conta Bancária - Número]
-FROM
-[Dados\qv_arrecadacao_receitas_73e74_2015-2017.xls]
-(biff, embedded labels, table is Arrecadada_Banco$)
-Where not match([Unidade Orçamentária - Código] ,'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
- Concatenate
- 
-LOAD [Unidade Orçamentária - Código] as UO_banco, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada -Desc_banco], 
-     (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI], 
-     [Fonte Recurso - Código] as [Fonte Recurso - Código_banco],  
-     [Valor Arrecadado Líquido] as [Valor Arrecadado Líquido_banco], 
-     [Banco - Nome], 
-     [Banco - Código], 
-     [Agência Bancária - Código], 
-     [Conta Bancária - Número]
-FROM
-[Dados\qv_arrecadacao_receitas_73e74_2002-2014.xls]
-(biff, embedded labels, table is Arrecadada_Banco$)
-Where not match([Unidade Orçamentária - Código] ,'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-
-/////////////////////////////////////////
- 
-
-monitoramento_contas_bacarias2:
-load *,
-[Convênio Número Sequencial SIAFI] & UO_banco as SIAFI_UO,
-[Convênio Número Sequencial SIAFI] & UO_banco as SIAFI_UO_MONITORAMENTO_CONTAS_BANCARIAS,
-[Convênio Número Sequencial SIAFI] AS SIAFI2,
-[Convênio Número Sequencial SIAFI] AS SIAFI2_MONITORAMENTO_CONTAS_BANCARIAS
-Resident monitoramento_contas_bacarias2;
-
-Drop Table monitoramento_contas_bacarias2;
-
-//Receita arrecadada
 monitoramento_receita2:
 
 LOAD [Unidade Orçamentária - Código] as UO_receita, 
@@ -4848,133 +4547,6 @@ Dados\qv_arrecadacao_receitas_2018.xls
 Concatenate
 
 LOAD [Unidade Orçamentária - Código] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada - Cod],
-     //Marina
-    //num([ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
-    (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso - Código], 
-    [Classificação Receita - Formatado], 
-      [Ano Exercício Dados Receita Orçam], 
-   [Data Registro Doc Arrecadação] as data_arrecadacao,
-      [Valor Arrecadado Líquido], 
-    [Classificação Receita - Descrição],
-     'Arrecadado' as Aba,
-     left([Classificação Receita],2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_2019_2020.xlsx
-(ooxml, embedded labels, table is Receita_Arrecadada)
-Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo ContratoConvenio Entrada - Cod]) as [Tipo ContratoConvênio Entrada - Cod],
-     //Marina
-    //num([ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
-    (1*[ContratoConvenio Entrada]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso - Codigo] as [Fonte Recurso - Código], 
-    [Classificacao Receita - Formatado] as  [Classificação Receita - Formatado], 
-      [Ano Exercicio Dados Receita Orcam]as [Ano Exercício Dados Receita Orçam], 
-   [Data Registro Doc Arrecadacao] as data_arrecadacao,
-      [Valor Arrecadado Liquido] as [Valor Arrecadado Líquido], 
-    [Classificacao Receita - Descricao] as [Classificação Receita - Descrição],
-     'Arrecadado' as Aba,
-     left([Classificacao Receita],2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_2021_2022.xlsx
-(ooxml, embedded labels, table is Receita_Arrecadada)
-Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo ContratoConvenio Entrada - Cod]) as [Tipo ContratoConvênio Entrada - Cod],
-     //Marina
-    //num([ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
-    (1*[ContratoConvenio Entrada]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso - Codigo]as [Fonte Recurso - Código], 
-    [Classificacao Receita - Formatado] as  [Classificação Receita - Formatado], 
-      [Ano Exercicio Dados Receita Orcam]as [Ano Exercício Dados Receita Orçam], 
-   [Data Registro Doc Arrecadacao] as data_arrecadacao,
-      [Valor Arrecadado Liquido] as [Valor Arrecadado Líquido], 
-    [Classificacao Receita - Descricao] as [Classificação Receita - Descrição],
-     'Arrecadado' as Aba,
-     left([Classificacao Receita],2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_2023.xlsx
-(ooxml, embedded labels, table is Receita_Arrecadada)
-Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo ContratoConvenio Entrada - Cod]) as [Tipo ContratoConvênio Entrada - Cod],
-     //Marina
-    //num([ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
-    (1*[ContratoConvenio Entrada]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso - Codigo]as [Fonte Recurso - Código], 
-    [Classificacao Receita - Formatado] as  [Classificação Receita - Formatado], 
-      [Ano Exercicio Dados Receita Orcam]as [Ano Exercício Dados Receita Orçam], 
-   [Data Registro Doc Arrecadacao] as data_arrecadacao,
-      [Valor Arrecadado Liquido] as [Valor Arrecadado Líquido], 
-    [Classificacao Receita - Descricao] as [Classificação Receita - Descrição],
-     'Arrecadado' as Aba,
-     left([Classificacao Receita],2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_2024.xlsx
-(ooxml, embedded labels, table is Receita_Arrecadada)
-Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-
-Concatenate
-
-LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo ContratoConvenio Entrada - Cod]) as [Tipo ContratoConvênio Entrada - Cod],
-     //Marina
-    //num([ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
-    (1*[ContratoConvenio Entrada]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso - Codigo] as [Fonte Recurso - Código], 
-    [Classificacao Receita - Formatado] as  [Classificação Receita - Formatado], 
-      [Ano Exercicio Dados Receita Orcam] as [Ano Exercício Dados Receita Orçam], 
-   [Data Registro Doc Arrecadacao] as data_arrecadacao,
-      [Valor Arrecadado Liquido] as [Valor Arrecadado Líquido], 
-    [Classificacao Receita - Descricao] as [Classificação Receita - Descrição],
-     'Arrecadado' as Aba,
-     left([Classificacao Receita],2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_2025.xlsx
-(ooxml, embedded labels, table is Receita_Arrecadada)
-Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-
-/*Marina 26/04 - começo receitas atual*/
-
-Concatenate
-
-LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo ContratoConvenio Entrada - Cod]) as [Tipo ContratoConvênio Entrada - Cod],
-     //Marina
-    //num([ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
-    (1*[ContratoConvenio Entrada]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso - Codigo]as [Fonte Recurso - Código], 
-    [Classificacao Receita - Formatado] as  [Classificação Receita - Formatado], 
-      [Ano Exercicio Dados Receita Orcam]as [Ano Exercício Dados Receita Orçam], 
-   [Data Registro Doc Arrecadacao] as data_arrecadacao,
-      [Valor Arrecadado Liquido] as [Valor Arrecadado Líquido], 
-    [Classificacao Receita - Descricao] as [Classificação Receita - Descrição],
-     'Arrecadado' as Aba,
-     left([Classificacao Receita],2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_atual.xlsx
-(ooxml, embedded labels, table is Receita_Arrecadada)
-Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-
-//RECEITA ANULADA
-
-Concatenate
-
-LOAD [Unidade Orçamentária - Código] as UO_receita, 
      ApplyMap('Mapa1',[Tipo Contrato Convênio Origem Anul/Rec]) as [Tipo ContratoConvênio Entrada - Cod],
     (1*[Contrato Convênio Origem Anulação/Recla]) as [Convênio Número Sequencial SIAFI],
      [Fonte Recurso Origem - Código] as [Fonte Recurso - Código], 
@@ -5020,111 +4592,8 @@ FROM
 Dados\qv_arrecadacao_receitas_2018.xls
 (biff, embedded labels, table is Receita_Anulada$) Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
 
-Concatenate
 
-LOAD [Unidade Orçamentária - Código] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo Contrato Convênio Origem Anul/Rec]) as [Tipo ContratoConvênio Entrada - Cod], 
-     (1*[Contrato Convênio Origem Anulação/Recla]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso Origem - Código] as [Fonte Recurso - Código],
-     [Classificação Receita - Formatado], 
-     [Ano Exercício Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
-     [Valor Anulação/Reclassificação Rec] as [Valor Arrecadado Líquido], 
-     [Classificação Receita - Descrição],
-     'Anulado' as Aba  ,
-     left(PurgeChar([Classificação Receita - Formatado],'.'),2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_2019_2020.xlsx
-(ooxml, embedded labels, table is Receita_Anulada)
-Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
 
-Concatenate
-
-LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo Contrato Convenio Origem Anul/Rec]) as [Tipo ContratoConvênio Entrada - Cod], 
-     (1*[Contrato Convenio Origem Anulacao/Recla]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso Origem - Codigo] as [Fonte Recurso - Código],
-     [Classificacao Receita - Formatado] as [Classificação Receita - Formatado], 
-     [Ano Exercicio Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
-     [Valor Anulacao/Reclassificacao Rec] as [Valor Arrecadado Líquido], 
-   [Classificacao Receita - Descricao] as   [Classificação Receita - Descrição],
-     'Anulado' as Aba  ,
-     left(PurgeChar([Classificacao Receita - Formatado],'.'),2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_2021_2022.xlsx
-(ooxml, embedded labels, table is Receita_Anulada)
-Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo Contrato Convenio Origem Anul/Rec]) as [Tipo ContratoConvênio Entrada - Cod], 
-     (1*[Contrato Convenio Origem Anulacao/Recla]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso Origem - Codigo] as [Fonte Recurso - Código],
-     [Classificacao Receita - Formatado] as [Classificação Receita - Formatado], 
-     [Ano Exercicio Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
-     [Valor Anulacao/Reclassificacao Rec] as [Valor Arrecadado Líquido], 
-   [Classificacao Receita - Descricao] as   [Classificação Receita - Descrição],
-     'Anulado' as Aba  ,
-     left(PurgeChar([Classificacao Receita - Formatado],'.'),2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_2023.xlsx
-(ooxml, embedded labels, table is Receita_Anulada)
-Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo Contrato Convenio Origem Anul/Rec]) as [Tipo ContratoConvênio Entrada - Cod], 
-     (1*[Contrato Convenio Origem Anulacao/Recla]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso Origem - Codigo] as [Fonte Recurso - Código],
-     [Classificacao Receita - Formatado] as [Classificação Receita - Formatado], 
-     [Ano Exercicio Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
-     [Valor Anulacao/Reclassificacao Rec] as [Valor Arrecadado Líquido], 
-   [Classificacao Receita - Descricao] as   [Classificação Receita - Descrição],
-     'Anulado' as Aba  ,
-     left(PurgeChar([Classificacao Receita - Formatado],'.'),2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_2024.xlsx
-(ooxml, embedded labels, table is Receita_Anulada)
-Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo Contrato Convenio Origem Anul/Rec]) as [Tipo ContratoConvênio Entrada - Cod], 
-     (1*[Contrato Convenio Origem Anulacao/Recla]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso Origem - Codigo] as [Fonte Recurso - Código],
-     [Classificacao Receita - Formatado] as [Classificação Receita - Formatado], 
-     [Ano Exercicio Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
-     [Valor Anulacao/Reclassificacao Rec] as [Valor Arrecadado Líquido], 
-   [Classificacao Receita - Descricao] as   [Classificação Receita - Descrição],
-     'Anulado' as Aba  ,
-     left(PurgeChar([Classificacao Receita - Formatado],'.'),2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_2025.xlsx
-(ooxml, embedded labels, table is Receita_Anulada)
-Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo Contrato Convenio Origem Anul/Rec]) as [Tipo ContratoConvênio Entrada - Cod], 
-     (1*[Contrato Convenio Origem Anulacao/Recla]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso Origem - Codigo] as [Fonte Recurso - Código],
-     [Classificacao Receita - Formatado] as [Classificação Receita - Formatado], 
-     [Ano Exercicio Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
-     [Valor Anulacao/Reclassificacao Rec] as [Valor Arrecadado Líquido], 
-   [Classificacao Receita - Descricao] as   [Classificação Receita - Descrição],
-     'Anulado' as Aba  ,
-     left(PurgeChar([Classificacao Receita - Formatado],'.'),2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_atual.xlsx
-(ooxml, embedded labels, table is Receita_Anulada)
-Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-//RECEITA RECLASSIFICADA
 Concatenate
 
 LOAD [Unidade Orçamentária - Código] as UO_receita, 
@@ -5178,35 +4647,146 @@ Dados\qv_arrecadacao_receitas_2018.xls
 Concatenate
 
 LOAD [Unidade Orçamentária - Código] as UO_receita, 
+     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada - Cod],
+     //Marina
+    //num([ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
+    (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
+     [Fonte Recurso - Código]as [Fonte Recurso - Código], 
+    [Classificação Receita Origem - Form] as  [Classificação Receita - Formatado], 
+      [Ano Exercício Dados Receita Orçam]as [Ano Exercício Dados Receita Orçam], 
+   [Data Registro Doc Arrecadação] as data_arrecadacao,
+      [Valor Arrecadado Líquido] as [Valor Arrecadado Líquido], 
+    [Classificação Receita - Descrição] as [Classificação Receita - Descrição],
+     'Arrecadado' as Aba,
+     left([Classificação Receita],2) as Tipo_de_Receita
+FROM
+Dados\qv_arrecadacao_receitas_2019.xlsx
+(ooxml, embedded labels, table is Receita_Arrecadada)
+Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
+
+Concatenate
+
+LOAD [Unidade Orçamentária - Código] as UO_receita, 
+     ApplyMap('Mapa1',[Tipo Contrato Convênio Origem Anul/Rec]) as [Tipo ContratoConvênio Entrada - Cod], 
+     (1*[Contrato Convênio Origem Anulação/Recla]) as [Convênio Número Sequencial SIAFI],
+     [Fonte Recurso Origem - Código] as [Fonte Recurso - Código],
+     [Classificação Receita Origem - Form] as [Classificação Receita - Formatado], 
+     [Ano Exercício Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
+     [Valor Anulação/Reclassificação Rec] as [Valor Arrecadado Líquido], 
+   [Classificação Receita Origem - Desc] as   [Classificação Receita - Descrição],
+     'Anulado' as Aba  ,
+     left(PurgeChar([Classificação Receita Origem - Form],'.'),2) as Tipo_de_Receita
+FROM
+Dados\qv_arrecadacao_receitas_2019.xlsx
+(ooxml, embedded labels, table is Receita_Anulada)
+Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
+
+Concatenate
+
+LOAD [Unidade Orçamentária - Código] as UO_receita, 
      ApplyMap('Mapa1',[Tipo Contrato Convênio Destino Anul/Rec- Cod]) as [Tipo ContratoConvênio Entrada - Cod], 
      (1*[Contrato Convênio Destino Anulação/Reclassif]) as [Convênio Número Sequencial SIAFI],
      [Fonte Recurso Destino - Código] as [Fonte Recurso - Código],
-     [Classificação Receita - Formatado], 
+     [Classificação Rec Destino - Form] as [Classificação Receita - Formatado], 
      [Ano Exercício Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
      [Valor Anulação/Reclassificação Rec] as [Valor Arrecadado Líquido],
-     [Classificação Receita - Descrição],
+     [Classificação Rec Destino-Descrição] as [Classificação Receita - Descrição],
      'Reclassificado' as Aba,
-     left(PurgeChar([Classificação Receita - Formatado],'.'),2) as Tipo_de_Receita 
+     left(PurgeChar([Classificação Rec Destino - Form],'.'),2) as Tipo_de_Receita 
 FROM
-Dados\qv_arrecadacao_receitas_2019_2020.xlsx
+Dados\qv_arrecadacao_receitas_2019.xlsx
 (ooxml, embedded labels, table is Receita_Reclassificada)
 Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
 
 Concatenate
 
 LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
+     ApplyMap('Mapa1',[Tipo ContratoConvenio Entrada - Cod]) as [Tipo ContratoConvênio Entrada - Cod],
+     //Marina
+    //num([ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
+    (1*[ContratoConvenio Entrada]) as [Convênio Número Sequencial SIAFI],
+     [Fonte Recurso - Codigo] as [Fonte Recurso - Código], 
+    [Classificação Receita Origem - Form] as  [Classificação Receita - Formatado], 
+      [Ano Exercicio Dados Receita Orcam]as [Ano Exercício Dados Receita Orçam], 
+   [Data Registro Doc Arrecadacao] as data_arrecadacao,
+      [Valor Arrecadado Liquido] as [Valor Arrecadado Líquido], 
+    [Classificacao Receita - Descricao] as [Classificação Receita - Descrição],
+     'Arrecadado' as Aba,
+     left([Classificacao Receita],2) as Tipo_de_Receita
+FROM
+Dados\qv_arrecadacao_receitas_2020_2021.xlsx
+(ooxml, embedded labels, table is Receita_Arrecadada)
+Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
+
+Concatenate
+
+LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
+     ApplyMap('Mapa1',[Tipo Contrato Convenio Origem Anul/Rec]) as [Tipo ContratoConvênio Entrada - Cod], 
+     (1*[Contrato Convenio Origem Anulacao/Recla]) as [Convênio Número Sequencial SIAFI],
+     [Fonte Recurso Origem - Codigo] as [Fonte Recurso - Código],
+     [Classificação Receita Origem - Form] as [Classificação Receita - Formatado], 
+     [Ano Exercicio Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
+     [Valor Anulacao/Reclassificacao Rec] as [Valor Arrecadado Líquido], 
+   [Classificacao Receita - Descricao] as   [Classificação Receita - Descrição],
+     'Anulado' as Aba  ,
+     left(PurgeChar([Classificação Receita Origem - Form],'.'),2) as Tipo_de_Receita
+FROM
+Dados\qv_arrecadacao_receitas_2020_2021.xlsx
+(ooxml, embedded labels, table is Receita_Anulada)
+Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
+
+Concatenate
+
+LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
      ApplyMap('Mapa1',[Tipo Contrato Convenio Destino Anul/Rec- Cod]) as [Tipo ContratoConvênio Entrada - Cod], 
      (1*[Contrato Convenio Destino Anulacao/Reclassif]) as [Convênio Número Sequencial SIAFI],
      [Fonte Recurso Destino - Codigo] as [Fonte Recurso - Código],
-     [Classificacao Receita - Formatado] as [Classificação Receita - Formatado], 
+     [Classificação Rec Destino - Form] as [Classificação Receita - Formatado], 
      [Ano Exercicio Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
      [Valor Anulacao/Reclassificacao Rec] as [Valor Arrecadado Líquido],
      [Classificacao Receita - Descricao] as [Classificação Receita - Descrição],
      'Reclassificado' as Aba,
-     left(PurgeChar([Classificacao Receita - Formatado],'.'),2) as Tipo_de_Receita 
+     left(PurgeChar([Classificação Rec Destino - Form],'.'),2) as Tipo_de_Receita 
 FROM
-Dados\qv_arrecadacao_receitas_2021_2022.xlsx
+Dados\qv_arrecadacao_receitas_2020_2021.xlsx
 (ooxml, embedded labels, table is Receita_Reclassificada)
+Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
+
+Concatenate
+
+LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
+     ApplyMap('Mapa1',[Tipo ContratoConvenio Entrada - Cod]) as [Tipo ContratoConvênio Entrada - Cod],
+     //Marina
+    //num([ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
+    (1*[ContratoConvenio Entrada]) as [Convênio Número Sequencial SIAFI],
+     [Fonte Recurso - Codigo] as [Fonte Recurso - Código], 
+    [Classificacao Receita - Formatado] as  [Classificação Receita - Formatado], 
+      [Ano Exercicio Dados Receita Orcam]as [Ano Exercício Dados Receita Orçam], 
+   [Data Registro Doc Arrecadacao] as data_arrecadacao,
+      [Valor Arrecadado Liquido] as [Valor Arrecadado Líquido], 
+    [Classificacao Receita - Descricao] as [Classificação Receita - Descrição],
+     'Arrecadado' as Aba,
+     left([Classificacao Receita],2) as Tipo_de_Receita
+FROM
+Dados\qv_arrecadacao_receitas_2022.xlsx
+(ooxml, embedded labels, table is Receita_Arrecadada)
+Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
+
+Concatenate
+
+LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
+     ApplyMap('Mapa1',[Tipo Contrato Convenio Origem Anul/Rec]) as [Tipo ContratoConvênio Entrada - Cod], 
+     (1*[Contrato Convenio Origem Anulacao/Recla]) as [Convênio Número Sequencial SIAFI],
+     [Fonte Recurso Origem - Codigo] as [Fonte Recurso - Código],
+     [Classificacao Receita - Formatado] as [Classificação Receita - Formatado], 
+     [Ano Exercicio Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
+     [Valor Anulacao/Reclassificacao Rec] as [Valor Arrecadado Líquido], 
+   [Classificacao Receita - Descricao] as   [Classificação Receita - Descrição],
+     'Anulado' as Aba  ,
+     left(PurgeChar([Classificacao Receita - Formatado],'.'),2) as Tipo_de_Receita
+FROM
+Dados\qv_arrecadacao_receitas_2022.xlsx
+(ooxml, embedded labels, table is Receita_Anulada)
 Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
 
 Concatenate
@@ -5222,43 +4802,50 @@ LOAD [Unidade Orcamentaria - Codigo] as UO_receita,
      'Reclassificado' as Aba,
      left(PurgeChar([Classificacao Receita - Formatado],'.'),2) as Tipo_de_Receita 
 FROM
-Dados\qv_arrecadacao_receitas_2023.xlsx
+Dados\qv_arrecadacao_receitas_2022.xlsx
 (ooxml, embedded labels, table is Receita_Reclassificada)
+Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
+
+/*Marina 26/04 - começo receitas atual*/
+
+Concatenate
+
+LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
+     ApplyMap('Mapa1',[Tipo ContratoConvenio Entrada - Cod]) as [Tipo ContratoConvênio Entrada - Cod],
+     //Marina
+    //num([ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
+    (1*[ContratoConvenio Entrada]) as [Convênio Número Sequencial SIAFI],
+     [Fonte Recurso - Codigo]as [Fonte Recurso - Código], 
+    [Classificacao Receita - Formatado] as  [Classificação Receita - Formatado], 
+      [Ano Exercicio Dados Receita Orcam]as [Ano Exercício Dados Receita Orçam], 
+   [Data Registro Doc Arrecadacao] as data_arrecadacao,
+      [Valor Arrecadado Liquido] as [Valor Arrecadado Líquido], 
+    [Classificacao Receita - Descricao] as [Classificação Receita - Descrição],
+     'Arrecadado' as Aba,
+     left([Classificacao Receita],2) as Tipo_de_Receita
+FROM
+Dados\qv_arrecadacao_receitas_atual.xlsx
+(ooxml, embedded labels, table is Receita_Arrecadada)
 Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
 
 Concatenate
 
 LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo Contrato Convenio Destino Anul/Rec- Cod]) as [Tipo ContratoConvênio Entrada - Cod], 
-     (1*[Contrato Convenio Destino Anulacao/Reclassif]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso Destino - Codigo] as [Fonte Recurso - Código],
+     ApplyMap('Mapa1',[Tipo Contrato Convenio Origem Anul/Rec]) as [Tipo ContratoConvênio Entrada - Cod], 
+     (1*[Contrato Convenio Origem Anulacao/Recla]) as [Convênio Número Sequencial SIAFI],
+     [Fonte Recurso Origem - Codigo] as [Fonte Recurso - Código],
      [Classificacao Receita - Formatado] as [Classificação Receita - Formatado], 
      [Ano Exercicio Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
-     [Valor Anulacao/Reclassificacao Rec] as [Valor Arrecadado Líquido],
-     [Classificacao Receita - Descricao] as [Classificação Receita - Descrição],
-     'Reclassificado' as Aba,
-     left(PurgeChar([Classificacao Receita - Formatado],'.'),2) as Tipo_de_Receita 
+     [Valor Anulacao/Reclassificacao Rec] as [Valor Arrecadado Líquido], 
+   [Classificacao Receita - Descricao] as   [Classificação Receita - Descrição],
+     'Anulado' as Aba  ,
+     left(PurgeChar([Classificacao Receita - Formatado],'.'),2) as Tipo_de_Receita
 FROM
-Dados\qv_arrecadacao_receitas_2024.xlsx
-(ooxml, embedded labels, table is Receita_Reclassificada)
+Dados\qv_arrecadacao_receitas_atual.xlsx
+(ooxml, embedded labels, table is Receita_Anulada)
 Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
 
 Concatenate
-
-LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo Contrato Convenio Destino Anul/Rec- Cod]) as [Tipo ContratoConvênio Entrada - Cod], 
-     (1*[Contrato Convenio Destino Anulacao/Reclassif]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso Destino - Codigo] as [Fonte Recurso - Código],
-     [Classificacao Receita - Formatado] as [Classificação Receita - Formatado], 
-     [Ano Exercicio Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
-     [Valor Anulacao/Reclassificacao Rec] as [Valor Arrecadado Líquido],
-     [Classificacao Receita - Descricao] as [Classificação Receita - Descrição],
-     'Reclassificado' as Aba,
-     left(PurgeChar([Classificacao Receita - Formatado],'.'),2) as Tipo_de_Receita 
-FROM
-Dados\qv_arrecadacao_receitas_2025.xlsx
-(ooxml, embedded labels, table is Receita_Reclassificada)
-Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
 
 LOAD [Unidade Orcamentaria - Codigo] as UO_receita, 
      ApplyMap('Mapa1',[Tipo Contrato Convenio Destino Anul/Rec- Cod]) as [Tipo ContratoConvênio Entrada - Cod], 
@@ -5277,7 +4864,7 @@ Where not match([Unidade Orcamentaria - Codigo],'5131','9801','4611','4441','445
 
 /*Marina 26/04 - fim receitas atual*/
 
-/*Marina 29/04 - começo receitas atual FONTE 73 E 74*/
+/*Marina 29/04 - começo receitas atual*/
 Concatenate
 
 LOAD [Unidade Orçamentária - Código] as UO_receita, 
@@ -5329,120 +4916,9 @@ LOAD [Unidade Orçamentária - Código] as UO_receita,
      left(PurgeChar([Classificação Receita - Formatado],'.'),2) as Tipo_de_Receita 
                
 FROM
-Dados\qv_arrecadacao_receitas_73e74_atual.xlsx
+Dados\qv_arrecadacao_receitas_73e74_atual.XLSX
 (ooxml, embedded labels, table is Receita_Reclassificada)
 Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orçamentária - Código] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada - Cod],
-     (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso - Código], 
-     [Classificação Receita - Formatado], 
-     [Ano Exercício Dados Receita Orçam], 
-   [Data Registro Doc Arrecadação] as data_arrecadacao,
-     [Valor Arrecadado Líquido], 
-     [Classificação Receita - Descrição],
-     'Arrecadado' as Aba,
-     left([Classificação Receita],2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_73e74_2023_2025.xlsx
-(ooxml, embedded labels, table is Receita_Arrecadada) 
-Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orçamentária - Código] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo Contrato Convênio Origem Anul/Rec]) as [Tipo ContratoConvênio Entrada - Cod], 
-     (1*[Contrato Convênio Origem Anulação/Recla]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso Origem - Código] as [Fonte Recurso - Código],
-     [Classificação Receita - Formatado], 
-     [Ano Exercício Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
-     [Valor Anulação/Reclassificação Rec] as [Valor Arrecadado Líquido], 
-     [Classificação Receita - Descrição],
-     'Anulado' as Aba  ,
-     left(PurgeChar([Classificação Receita - Formatado],'.'),2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_73e74_2023_2025.xlsx
-(ooxml, embedded labels, table is Receita_Anulada)
-Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-
-Concatenate
-
-
-LOAD [Unidade Orçamentária - Código] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo Contrato Convênio Destino Anul/Rec- Cod]) as [Tipo ContratoConvênio Entrada - Cod], 
-     (1*[Contrato Convênio Destino Anulação/Reclassif]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso Destino - Código] as [Fonte Recurso - Código],
-     [Classificação Receita - Formatado], 
-     [Ano Exercício Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
-     [Valor Anulação/Reclassificação Rec] as [Valor Arrecadado Líquido],
-     [Classificação Receita - Descrição],
-     'Reclassificado' as Aba,
-     left(PurgeChar([Classificação Receita - Formatado],'.'),2) as Tipo_de_Receita 
-               
-FROM
-Dados\qv_arrecadacao_receitas_73e74_2023_2025.xlsx
-(ooxml, embedded labels, table is Receita_Reclassificada)
-Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orçamentária - Código] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo ContratoConvênio Entrada - Cod]) as [Tipo ContratoConvênio Entrada - Cod],
-     (1*[ContratoConvênio Entrada]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso - Código], 
-     [Classificação Receita - Formatado], 
-     [Ano Exercício Dados Receita Orçam], 
-   [Data Registro Doc Arrecadação] as data_arrecadacao,
-     [Valor Arrecadado Líquido], 
-     [Classificação Receita - Descrição],
-     'Arrecadado' as Aba,
-     left([Classificação Receita],2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_73e74_2021_2022.xlsx
-(ooxml, embedded labels, table is Receita_Arrecadada) 
-Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-Concatenate
-
-LOAD [Unidade Orçamentária - Código] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo Contrato Convênio Origem Anul/Rec]) as [Tipo ContratoConvênio Entrada - Cod], 
-     (1*[Contrato Convênio Origem Anulação/Recla]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso Origem - Código] as [Fonte Recurso - Código],
-     [Classificação Receita - Formatado] as [Classificação Receita Origem - Form], 
-     [Ano Exercício Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
-     [Valor Anulação/Reclassificação Rec] as [Valor Arrecadado Líquido], 
-     [Classificação Receita - Descrição] as [Classificação Receita Origem - Desc],
-     'Anulado' as Aba  ,
-     left(PurgeChar([Classificação Receita - Formatado],'.'),2) as Tipo_de_Receita
-FROM
-Dados\qv_arrecadacao_receitas_73e74_2021_2022.xlsx
-(ooxml, embedded labels, table is Receita_Anulada)
-Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
-
-Concatenate
-
-
-LOAD [Unidade Orçamentária - Código] as UO_receita, 
-     ApplyMap('Mapa1',[Tipo Contrato Convênio Destino Anul/Rec- Cod]) as [Tipo ContratoConvênio Entrada - Cod], 
-     (1*[Contrato Convênio Destino Anulação/Reclassif]) as [Convênio Número Sequencial SIAFI],
-     [Fonte Recurso Destino - Código] as [Fonte Recurso - Código],
-     [Classificação Receita - Formatado] as [Classificação Rec Destino - Form], 
-     [Ano Exercício Dados Anul/Reclassif] as [Ano Exercício Dados Receita Orçam],
-     [Valor Anulação/Reclassificação Rec] as [Valor Arrecadado Líquido],
-   	 [Classificação Receita - Descrição] as [Classificação Rec Destino-Descrição],
-     'Reclassificado' as Aba,
-     left(PurgeChar([Classificação Receita - Formatado],'.'),2) as Tipo_de_Receita 
-               
-FROM
-Dados\qv_arrecadacao_receitas_73e74_2021_2022.xlsx
-(ooxml, embedded labels, table is Receita_Reclassificada)
-Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
-
 
 /*Marina 29/04 - fim receitas atual*/
 Concatenate
@@ -5459,7 +4935,7 @@ LOAD [Unidade Orçamentária - Código] as UO_receita,
      'Arrecadado' as Aba,
      left([Classificação Receita],2) as Tipo_de_Receita
 FROM
-Dados\qv_arrecadacao_receitas_73e74_2019_2020.xlsx
+Dados\qv_arrecadacao_receitas_73e74_2019.xlsx
 (ooxml, embedded labels, table is Receita_Arrecadada) 
 Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
 
@@ -5476,7 +4952,7 @@ LOAD [Unidade Orçamentária - Código] as UO_receita,
      'Anulado' as Aba  ,
      left(PurgeChar([Classificação Receita - Formatado],'.'),2) as Tipo_de_Receita
 FROM
-Dados\qv_arrecadacao_receitas_73e74_2019_2020.xlsx
+Dados\qv_arrecadacao_receitas_73e74_2019.xlsx
 (ooxml, embedded labels, table is Receita_Anulada)
 Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
 
@@ -5496,7 +4972,7 @@ LOAD [Unidade Orçamentária - Código] as UO_receita,
      left(PurgeChar([Classificação Receita - Formatado],'.'),2) as Tipo_de_Receita 
                
 FROM
-Dados\qv_arrecadacao_receitas_73e74_2019_2020.xlsx
+Dados\qv_arrecadacao_receitas_73e74_2019.XLSX
 (ooxml, embedded labels, table is Receita_Reclassificada)
 Where not match([Unidade Orçamentária - Código],'5131','9801','4611','4441','4451','2361','4121','1041','1031','1051','4031');
 
@@ -5752,6 +5228,7 @@ LOAD x as data_atualização_controlcontrap
 FROM
 Dados\data_atualizacao_control_contrapartida.csv
 (txt, codepage is 1252, embedded labels, delimiter is ',', msq);
+
 
 monitoramento_despesa2:
 
