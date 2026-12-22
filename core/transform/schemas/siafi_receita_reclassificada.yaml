@@ -1,0 +1,43 @@
+fonte: siafi_receita_reclassificada
+descricao: >
+  Receita reclassificada do SIAFI-MG (lado DESTINO da reclassificação; o convênio,
+  a fonte e a classificação são os de destino). Vários CSVs de período
+  (siafi_receita_recla_*.csv) compõem esta única tabela; arquivo_origem diz de
+  qual veio cada linha. O layout muda em 2023: "Classificacao Rec Destino -
+  Form/Descricao" viram "Classificacao Receita - Formatado/Descricao" e some o
+  código sem pontos ("Classificacao Receita"); o bloco unificar junta as versões.
+  cd_classificacao_receita fica nulo de 2023 em diante.
+  Grão: um lançamento de reclassificação (sem chave natural). A silver só tipa.
+unificar:
+  classificacao_rec_destino_-_form: [classificacao_receita_-_formatado]
+  classificacao_rec_destino-descricao: [classificacao_receita_-_descricao]
+colunas:
+  inteiro:
+  - ano_exercicio_dados_anul/reclassif
+  valor:
+  - valor_anulacao/reclassificacao_rec
+  identificador:
+  - unidade_orcamentaria_-_codigo
+  - tipo_contrato_convenio_destino_anul/rec-_cod
+  - contrato_convenio_destino_anulacao/reclassif
+  - fonte_recurso_destino_-_codigo
+  - classificacao_rec_destino_-_form
+  - classificacao_receita
+  texto:
+  - classificacao_rec_destino-descricao
+  - arquivo_origem
+renomear:
+  unidade_orcamentaria_-_codigo: cd_uo
+  tipo_contrato_convenio_destino_anul/rec-_cod: cd_tipo_siafi
+  contrato_convenio_destino_anulacao/reclassif: nr_siafi
+  fonte_recurso_destino_-_codigo: cd_fonte_recurso
+  classificacao_rec_destino_-_form: cd_classificacao_receita_formatado
+  classificacao_receita: cd_classificacao_receita
+  classificacao_rec_destino-descricao: ds_classificacao_receita
+  ano_exercicio_dados_anul/reclassif: nr_ano_exercicio
+  valor_anulacao/reclassificacao_rec: vl_reclassificado
+  arquivo_origem: nm_arquivo_origem
+derivadas:
+  siafi_uo:
+    funcao: montar_siafi_uo
+    args: [nr_siafi, cd_uo]

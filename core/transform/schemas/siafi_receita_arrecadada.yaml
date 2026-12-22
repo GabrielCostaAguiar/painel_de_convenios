@@ -1,0 +1,41 @@
+fonte: siafi_receita_arrecadada
+descricao: >
+  Receita arrecadada do SIAFI-MG por convênio (export do BusinessObjects). Várias
+  CSVs de período (siafi_receita_arrec_*.csv) compõem esta única tabela; a
+  coluna arquivo_origem (acrescentada no bronze) diz de qual veio cada linha.
+  Grão: um lançamento de arrecadação (sem chave natural — repetição legítima).
+  A silver só tipa: tipo de receita (left da classificação), descrição do tipo
+  SIAFI, marcação das UOs excluídas e zeros à esquerda do nr_siafi ficam na gold.
+colunas:
+  data:
+  - data_registro_doc_arrecadacao
+  inteiro:
+  - ano_exercicio_dados_receita_orcam
+  valor:
+  - valor_arrecadado_liquido
+  identificador:
+  - unidade_orcamentaria_-_codigo
+  - tipo_contratoconvenio_entrada_-_cod
+  - contratoconvenio_entrada
+  - fonte_recurso_-_codigo
+  - classificacao_receita_-_formatado
+  - classificacao_receita
+  texto:
+  - classificacao_receita_-_descricao
+  - arquivo_origem
+renomear:
+  unidade_orcamentaria_-_codigo: cd_uo
+  tipo_contratoconvenio_entrada_-_cod: cd_tipo_siafi
+  contratoconvenio_entrada: nr_siafi
+  fonte_recurso_-_codigo: cd_fonte_recurso
+  classificacao_receita_-_formatado: cd_classificacao_receita_formatado
+  classificacao_receita: cd_classificacao_receita
+  classificacao_receita_-_descricao: ds_classificacao_receita
+  ano_exercicio_dados_receita_orcam: nr_ano_exercicio
+  data_registro_doc_arrecadacao: dt_arrecadacao
+  valor_arrecadado_liquido: vl_arrecadado_liquido
+  arquivo_origem: nm_arquivo_origem
+derivadas:
+  siafi_uo:
+    funcao: montar_siafi_uo
+    args: [nr_siafi, cd_uo]

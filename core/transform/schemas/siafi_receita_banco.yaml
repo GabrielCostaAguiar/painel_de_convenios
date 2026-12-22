@@ -1,0 +1,48 @@
+fonte: siafi_receita_banco
+descricao: >
+  Arrecadação por conta bancária do SIAFI-MG (export do BusinessObjects): o mesmo
+  convênio/fonte, com o banco, a agência e a conta onde o valor entrou. Vários CSVs
+  de período (siafi_receita_banco_*.csv) compõem esta única tabela; arquivo_origem
+  diz de qual veio cada linha. O layout muda por período: o ano exercício só existe
+  de 2023 em diante, e o "Formatado" só em 2002-2017. "Classificacao Receita" tem
+  o código sem pontos até 2022 e o formato com pontos em 2023+ (duas colunas com o
+  mesmo nome normalizado, juntadas pelo bloco unificar; o formato fica misto e a
+  gold normaliza). Grão: um lançamento por conta (sem chave natural). A silver só tipa.
+unificar:
+  classificacao_receita: []
+colunas:
+  inteiro:
+  - ano_exercicio
+  valor:
+  - valor_arrecadado_liquido
+  identificador:
+  - unidade_orcamentaria_-_codigo
+  - tipo_contratoconvenio_entrada_-_cod
+  - contratoconvenio_entrada
+  - fonte_recurso_-_codigo
+  - classificacao_receita_-_formatado
+  - classificacao_receita
+  - banco_-_codigo
+  - agencia_bancaria_-_codigo
+  - conta_bancaria_-_numero
+  texto:
+  - banco_-_nome
+  - arquivo_origem
+renomear:
+  unidade_orcamentaria_-_codigo: cd_uo
+  tipo_contratoconvenio_entrada_-_cod: cd_tipo_siafi
+  contratoconvenio_entrada: nr_siafi
+  fonte_recurso_-_codigo: cd_fonte_recurso
+  ano_exercicio: nr_ano_exercicio
+  classificacao_receita_-_formatado: cd_classificacao_receita_formatado
+  classificacao_receita: cd_classificacao_receita
+  valor_arrecadado_liquido: vl_arrecadado_liquido
+  banco_-_nome: nm_banco
+  banco_-_codigo: cd_banco
+  agencia_bancaria_-_codigo: cd_agencia
+  conta_bancaria_-_numero: nr_conta
+  arquivo_origem: nm_arquivo_origem
+derivadas:
+  siafi_uo:
+    funcao: montar_siafi_uo
+    args: [nr_siafi, cd_uo]

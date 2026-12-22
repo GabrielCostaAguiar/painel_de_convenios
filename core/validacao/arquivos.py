@@ -14,6 +14,7 @@ from pathlib import Path
 
 from django.conf import settings
 
+from core.ingestion.sources import caminhos_existentes
 from core.validacao.volumetria import tabelas_com_prefixo
 
 MAX_DIAS_PADRAO = 7
@@ -41,7 +42,7 @@ def teste_arquivos_ausentes(prefixo):
     ausentes = [
         {"fonte": tabela, "arquivo": str(caminho.relative_to(Path(settings.DATA_DIR)))}
         for tabela, caminho in arquivos_esperados(prefixo).items()
-        if not caminho.is_file()
+        if not caminhos_existentes(caminho)
     ]
     return len(ausentes), ausentes
 
@@ -51,17 +52,16 @@ def teste_arquivos_antigos(prefixo, agora=None):
     agora = agora or datetime.now()
     limite = agora - timedelta(days=max_dias(prefixo))
     antigos = []
-    for tabela, caminho in arquivos_esperados(prefixo).items():
-        if not caminho.is_file():
-            continue  # ausência é do outro teste
-        modificado = datetime.fromtimestamp(caminho.stat().st_mtime)
-        if modificado < limite:
-            antigos.append(
-                {
-                    "fonte": tabela,
-                    "arquivo": caminho.name,
-                    "modificado_em": modificado.date().isoformat(),
-                    "dias": (agora - modificado).days,
-                }
-            )
+    for tabela, padrao in arquivos_esperados(prefixo).items():
+        for caminho in caminhos_existentes(padrao):  # vazio = ausência, é do outro teste
+            modificado = datetime.fromtimestamp(caminho.stat().st_mtime)
+            if modificado < limite:
+                antigos.append(
+                    {
+                        "fonte": tabela,
+                        "arquivo": caminho.name,
+                        "modificado_em": modificado.date().isoformat(),
+                        "dias": (agora - modificado).days,
+                    }
+                )
     return len(antigos), antigos

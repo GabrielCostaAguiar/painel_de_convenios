@@ -27,6 +27,20 @@ class FonteDados:
     opcoes_leitura: dict = field(default_factory=dict)  # kwargs extras repassados a pd.read_csv / pd.read_excel
 
 
+def caminhos_existentes(caminho) -> list:
+    """
+    Arquivos que existem para um caminho de fonte. O último componente pode ter
+    curinga ('*'): devolve todos os que casam, em ordem alfabética. Sem curinga:
+    [caminho] se for arquivo, senão []. Lista vazia = arquivo ausente.
+    """
+    from pathlib import Path
+
+    caminho = Path(caminho)
+    if "*" in caminho.name:
+        return sorted(p for p in caminho.parent.glob(caminho.name) if p.is_file())
+    return [caminho] if caminho.exists() else []
+
+
 # ---------------------------------------------------------------------------
 # Registro central de fontes
 # Cada entrada aqui habilita: leitura, ingestão Bronze e comando de gerência.
@@ -465,4 +479,48 @@ FONTES: dict[str, FonteDados] = {
             ),
             opcoes_leitura={"sep": ";", "encoding": "UTF-8", "header": 0},  # sep ';': padrão do export do GRP (Excel pt-BR) — a ',' é o separador decimal dos valores (ex.: 133.829,20), então não pode separar colunas. header=0: a 1ª linha do arquivo traz os nomes das colunas (é o default do pandas, deixado explícito para documentar o layout).
         ),
+        # -----------------------------------------------------------------------
+        # Tabelas do SIAFI — arquivos avulsos em data/raw/siafi/
+        # -----------------------------------------------------------------------
+    "siafi_receita_arrecadada": FonteDados(
+            nome="siafi_receita_arrecadada",
+            arquivo="siafi/siafi_receita_arrec_*.csv",
+            formato="csv",
+            descricao=(
+                "Tabela que consta todas as receitas arrecadadas"
+            ),
+            # sep ';': export do BusinessObjects (Excel pt-BR); ',' é decimal. header=0: 1ª linha traz os nomes.
+            opcoes_leitura={"sep": ";", "encoding": "UTF-8", "header": 0},
+        ),
+    "siafi_receita_anulada": FonteDados(
+            nome="siafi_receita_anulada",
+            arquivo="siafi/siafi_receita_anu_*.csv",
+            formato="csv",
+            descricao=(
+                "Receita anulada do SIAFI"
+            ),
+            # sep ';': export do BusinessObjects (Excel pt-BR); ',' é decimal. header=0: 1ª linha traz os nomes.
+            opcoes_leitura={"sep": ";", "encoding": "UTF-8", "header": 0},
+        ),
+    "siafi_receita_reclassificada": FonteDados(
+            nome="siafi_receita_reclassificada",
+            arquivo="siafi/siafi_receita_recla_*.csv",
+            formato="csv",
+            descricao=(
+                "Receita reclassificada do SIAFI"
+            ),
+            # sep ';': export do BusinessObjects (Excel pt-BR); ',' é decimal. header=0: 1ª linha traz os nomes.
+            opcoes_leitura={"sep": ";", "encoding": "UTF-8", "header": 0},
+        ),
+    "siafi_receita_banco": FonteDados(
+            nome="siafi_receita_banco",
+            arquivo="siafi/siafi_receita_banco_*.csv",
+            formato="csv",
+            descricao=(
+                "Receita arrecadada por banco do SIAFI"
+            ),
+            # sep ';': export do BusinessObjects (Excel pt-BR); ',' é decimal. header=0: 1ª linha traz os nomes.
+            opcoes_leitura={"sep": ";", "encoding": "UTF-8", "header": 0},
+        ),
 }
+

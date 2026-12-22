@@ -131,7 +131,7 @@ def _amostra_fonte(nome_fonte: str) -> pd.DataFrame | None:
     Retorna None se nenhuma das opções funcionar.
     """
     from django.conf import settings
-    from core.ingestion.sources import FONTES
+    from core.ingestion.sources import FONTES, caminhos_existentes
 
     # 1. Tenta Bronze
     bronze_dir = Path(settings.DATA_DIR) / "bronze" / nome_fonte
@@ -149,7 +149,8 @@ def _amostra_fonte(nome_fonte: str) -> pd.DataFrame | None:
         return None
 
     raw_path = Path(settings.DATA_DIR) / "raw" / fonte.arquivo
-    if not raw_path.exists():
+    arquivos_raw = caminhos_existentes(raw_path)
+    if not arquivos_raw:
         logger.warning("Arquivo raw não encontrado: %s (fonte '%s' ignorada)", raw_path, nome_fonte)
         return None
 
@@ -164,7 +165,7 @@ def _amostra_fonte(nome_fonte: str) -> pd.DataFrame | None:
                 try:
                     opcoes = {"dtype": str, "keep_default_na": False, "nrows": 500,
                               "encoding": enc, **fonte.opcoes_leitura}
-                    return pd.read_csv(raw_path, **opcoes)
+                    return pd.read_csv(arquivos_raw[0], **opcoes)  # 1º arquivo basta para a amostra
                 except Exception:
                     continue
         logger.warning("Falha ao ler raw de '%s': %s", nome_fonte, exc)

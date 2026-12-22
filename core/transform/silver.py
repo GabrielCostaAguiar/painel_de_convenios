@@ -6,6 +6,9 @@ Pipeline (transformar_fonte / _transformar):
   1. Leitura do CSV Bronze mais recente (tudo texto, keep_default_na=False)
   2. Remoção de colunas fantasma (Unnamed — artefato do Excel exportado)
   3. Normalização de nomes para snake_case sem acentos
+     3b. 'unificar:' — junta colunas que mudaram de nome entre os CSVs de período
+         (ou que colidem depois de normalizar): o destino recebe, linha a linha,
+         o 1º valor não vazio entre ele e as colunas listadas, que somem
   4. Carregamento do schema YAML em core/transform/schemas/<nome>.yaml
   5. Remoção das linhas 100% vazias — ÚNICA remoção de linha do motor. "Vazia"
      = todas as células, inclusive as das colunas Unnamed, "" ou "N/A" depois
@@ -281,6 +284,46 @@ def _aplicar_desdobrar(df: pd.DataFrame, regra: dict | None, nome: str) -> pd.Da
     return resultado
 
 
+def _aplicar_unificar(df: pd.DataFrame, regras: dict, nome: str) -> pd.DataFrame:
+    """
+    Junta colunas equivalentes (nomes NORMALIZADOS, antes da tipagem).
+
+    Serve às fontes de vários CSVs de período cujo layout mudou (ex.: a coluna
+    "Classificacao Receita Origem - Form" de 2002-2022 virou "Classificacao
+    Receita - Formatado" em 2023). Sem isto o bronze empilhado ficaria com duas
+    colunas meio vazias. Formato do YAML:
+
+        unificar:
+          destino: [outra_1, outra_2]   # destino recebe o 1º não vazio e as outras somem
+          repetida: []                  # vazio: junta colunas que normalizaram para o mesmo nome
+
+    Nada é descartado com dado: onde as duas têm valor, vale o do destino
+    (as linhas são de períodos diferentes; se houver conflito, só ALERTA).
+    """
+    for destino, outras in regras.items():
+        nomes = [destino, *(outras or [])]
+        posicoes = [i for i, c in enumerate(df.columns) if c in nomes]
+        if not posicoes:
+            raise ValueError(f"unificar: nenhuma coluna de {nomes} existe em '{nome}'")
+        if len(posicoes) == 1:
+            continue  # nada a juntar (ex.: só um período no bronze)
+        # destino primeiro, depois as demais na ordem declarada
+        ordem = sorted(posicoes, key=lambda i: (nomes.index(df.columns[i]), i))
+        bloco = df.iloc[:, ordem].apply(lambda c: c.str.strip()).replace("", pd.NA)
+        conflito = int((bloco.notna().sum(axis=1) > 1).sum())
+        if conflito:
+            logger.warning(
+                "ALERTA '%s': %d linha(s) com valor em mais de uma coluna de %s; vale '%s'",
+                nome, conflito, nomes, destino,
+            )
+        unida = bloco.bfill(axis=1).iloc[:, 0].fillna("")
+        restantes = df.drop(columns=df.columns[posicoes])
+        restantes.insert(min(posicoes), destino, unida)
+        logger.info("Unificar '%s': %d coluna(s) → '%s'", nome, len(posicoes), destino)
+        df = restantes
+    return df
+
+
 def _aplicar_descartar(df: pd.DataFrame, colunas: list[str], nome: str) -> pd.DataFrame:
     presentes = [c for c in colunas if c in df.columns]
     ausentes = set(colunas) - set(presentes)
@@ -467,6 +510,8 @@ def _transformar(nome: str, bronze_path: Path | None = None) -> dict:
     n_original = len(df.columns)
     df = df.loc[:, ~df.columns.str.startswith("Unnamed")]
     df.columns = [normalizar_coluna(c) for c in df.columns]
+    if schema.get("unificar"):
+        df = _aplicar_unificar(df, schema["unificar"], nome)
 
     logger.info(
         "Silver '%s': %d → %d colunas, %d → %d linhas",

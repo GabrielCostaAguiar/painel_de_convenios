@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .sources import FonteDados
+from .sources import FonteDados, caminhos_existentes
 
 logger = logging.getLogger(__name__)
 
@@ -44,7 +44,12 @@ def ler_fonte(fonte: FonteDados, arquivo: Path | None = None) -> pd.DataFrame:
 
     caminho = _resolver_caminho(fonte, arquivo)
 
-    if not caminho.exists():
+    # Curinga em fonte.arquivo (ex.: "siafi/x_*.csv"): lê todos os arquivos
+    # que casam, em ordem alfabética, e empilha. Sem curinga: um arquivo só.
+    caminhos = caminhos_existentes(caminho)
+    com_curinga = "*" in caminho.name
+
+    if not caminhos:
         raise FileNotFoundError(
             f"Arquivo não encontrado: {caminho}\n"
             f"Copie o arquivo da fonte '{fonte.nome}' para esse caminho antes de rodar a ingestão."
@@ -52,15 +57,26 @@ def ler_fonte(fonte: FonteDados, arquivo: Path | None = None) -> pd.DataFrame:
 
     opcoes = {**_OPCOES_BRONZE, **fonte.opcoes_leitura}
 
-    try:
-        if fonte.formato == "csv":
-            df = pd.read_csv(caminho, **opcoes)
-        else:  # "excel"
-            df = pd.read_excel(caminho, **opcoes)
-    except Exception as exc:
-        raise RuntimeError(
-            f"Falha ao ler '{fonte.nome}' ({caminho}): {exc}"
-        ) from exc
+    partes = []
+    for cam in caminhos:
+        try:
+            if fonte.formato == "csv":
+                partes.append(pd.read_csv(cam, **opcoes))
+            else:  # "excel"
+                partes.append(pd.read_excel(cam, **opcoes))
+        except Exception as exc:
+            raise RuntimeError(
+                f"Falha ao ler '{fonte.nome}' ({cam}): {exc}"
+            ) from exc
+        if com_curinga:
+            # Rastreabilidade: de qual arquivo veio cada linha (auditoria e
+            # validação por período). Só em fontes com curinga, mesmo que hoje
+            # exista um arquivo só, para o schema da silver não depender da
+            # quantidade de arquivos.
+            partes[-1]["arquivo_origem"] = cam.name
+        logger.info("Fonte '%s': %s lido (%d linhas)", fonte.nome, cam.name, len(partes[-1]))
+
+    df = partes[0] if len(partes) == 1 else pd.concat(partes, ignore_index=True)
 
     logger.info(
         "Fonte '%s' lida: %d linhas × %d colunas",

@@ -1,0 +1,44 @@
+fonte: siafi_receita_anulada
+descricao: >
+  Receita anulada do SIAFI-MG por convênio (export do BusinessObjects). Vários
+  CSVs de período (siafi_receita_anu_*.csv) compõem esta única tabela; a coluna
+  arquivo_origem (acrescentada no bronze) diz de qual veio cada linha.
+  O layout muda em 2023: "Classificacao Receita Origem - Form/Desc" viram
+  "Classificacao Receita - Formatado/Descricao" e some o código sem pontos
+  ("Origem-Codigo"); o bloco unificar junta as duas versões. cd_classificacao_receita
+  fica nulo de 2023 em diante (a gold deriva o tipo a partir do formatado).
+  Grão: um lançamento de anulação (sem chave natural). O valor vem NEGATIVO do SIAFI
+  e assim é guardado. A silver só tipa.
+unificar:
+  classificacao_receita_origem_-_form: [classificacao_receita_-_formatado]
+  classificacao_receita_origem_-_desc: [classificacao_receita_-_descricao]
+colunas:
+  inteiro:
+  - ano_exercicio_dados_anul/reclassif
+  valor:
+  - valor_anulacao/reclassificacao_rec
+  identificador:
+  - unidade_orcamentaria_-_codigo
+  - tipo_contrato_convenio_origem_anul/rec
+  - contrato_convenio_origem_anulacao/recla
+  - fonte_recurso_origem_-_codigo
+  - classificacao_receita_origem_-_form
+  - classificacao_receita_origem-codigo
+  texto:
+  - classificacao_receita_origem_-_desc
+  - arquivo_origem
+renomear:
+  unidade_orcamentaria_-_codigo: cd_uo
+  tipo_contrato_convenio_origem_anul/rec: cd_tipo_siafi
+  contrato_convenio_origem_anulacao/recla: nr_siafi
+  fonte_recurso_origem_-_codigo: cd_fonte_recurso
+  classificacao_receita_origem_-_form: cd_classificacao_receita_formatado
+  classificacao_receita_origem-codigo: cd_classificacao_receita
+  classificacao_receita_origem_-_desc: ds_classificacao_receita
+  ano_exercicio_dados_anul/reclassif: nr_ano_exercicio
+  valor_anulacao/reclassificacao_rec: vl_anulado
+  arquivo_origem: nm_arquivo_origem
+derivadas:
+  siafi_uo:
+    funcao: montar_siafi_uo
+    args: [nr_siafi, cd_uo]
