@@ -1,0 +1,53 @@
+<form method="get" action="">
+<div class="panel filters filters-vinho">
+  <div class="filters-top">
+    <div class="ttl">
+      <svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>
+      Filtros da consulta
+    </div>
+    <div class="filters-actions">
+      <a href="{{ url_limpar }}" class="btn ghost-danger">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+        Limpar filtros
+      </a>
+      <button type="submit" class="btn primary">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        Aplicar
+      </button>
+    </div>
+  </div>
+
+  <div class="filter-grid">
+    {% include "_filtro_multi.html" with nome="ano" rotulo="Ano exercício da receita" opcoes=anos selecionados=f.ano vazio="Todos" %}
+    <div class="field">
+      <label for="f-uo">UO (código)</label>
+      <input id="f-uo" name="uo" type="text" placeholder="ex.: 1011; 1071" value="{{ f.uo|join:"; " }}" autocomplete="off" list="lista-uo">
+      <datalist id="lista-uo">
+        {% for v in uos %}<option value="{{ v }}">{% endfor %}
+      </datalist>
+    </div>
+    <div class="field">
+      <label for="f-nr_siafi">Nº SIAFI</label>
+      <input id="f-nr_siafi" name="nr_siafi" type="text" placeholder="ex.: 9032193; 0000336" value="{{ f.nr_siafi|join:"; " }}" autocomplete="off" list="lista-nr_siafi">
+      <datalist id="lista-nr_siafi">
+        {% for v in siafis %}<option value="{{ v }}">{% endfor %}
+      </datalist>
+    </div>
+    {% include "_filtro_multi.html" with nome="tipo_receita" rotulo="Tipo de receita" opcoes=tipos_receita selecionados=f.tipo_receita vazio="Todos" %}
+    <div class="field">
+      <label for="f-classificacao">Classificação receita</label>
+      <input id="f-classificacao" name="classificacao" type="text" placeholder="ex.: 1.7.1.8.01.1.1" value="{{ f.classificacao|join:"; " }}" autocomplete="off" list="lista-classificacao">
+      <datalist id="lista-classificacao">
+        {% for v in classificacoes %}<option value="{{ v }}">{% endfor %}
+      </datalist>
+    </div>
+    <div class="field">
+      <label for="f-fonte">Fonte de recurso</label>
+      <input id="f-fonte" name="fonte" type="text" placeholder="ex.: 10; 57" value="{{ f.fonte|join:"; " }}" autocomplete="off" list="lista-fonte">
+      <datalist id="lista-fonte">
+        {% for v in fontes %}<option value="{{ v }}">{% endfor %}
+      </datalist>
+    </div>
+  </div>
+</div>
+</form>

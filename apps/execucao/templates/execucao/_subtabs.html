@@ -1,0 +1,7 @@
+{% load painel_filters %}
+{% querystring_global as qs_global %}
+<div class="subtabs">
+  {% for chave, rotulo, rota in subabas %}
+  <a href="{% url rota %}{% if qs_global %}?{{ qs_global }}{% endif %}" class="subtab{% if secao_sub == chave %} active{% endif %}">{{ rotulo }}</a>
+  {% endfor %}
+</div>

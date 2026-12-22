@@ -473,5 +473,6 @@ td.obj {
   background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:4px;
 }
 .field .multi-opt{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;font-size:13px;font-weight:400;color:var(--ink);cursor:pointer}
+.filters-vinho .field .multi-opt{color:#000}
 .field .multi-opt:hover{background:var(--bg)}
 .field .multi-opt input{height:auto;width:auto;padding:0;border:0;background:none;flex:none;accent-color:var(--vinho)}
